@@ -1404,6 +1404,8 @@ html.tem-cursor * {
         --gap: 16px;
         --margem: 32px;
         --pad-v: 96px;
+        /* mais pequeno do que no telemóvel: o botão Voltar fica ao lado e tapava o título */
+        --t-pagina: 11.5vw;
         --t-titulo: 11vw;
         --t-chamada: 5.4vw;
         --t-lista: 5vw;
@@ -1608,6 +1610,7 @@ html.tem-cursor * {
     :root {
         --margem: 48px;
         --pad-v: 128px;
+        --t-pagina: clamp(2.8rem, 14vw, 15rem);
         --t-titulo: clamp(3.5rem, 10.5vw, 12rem);
         --t-chamada: clamp(2rem, 4.6vw, 5rem);
         --t-lista: clamp(1.8rem, 3.6vw, 4rem);
@@ -1642,7 +1645,7 @@ html.tem-cursor * {
         --margem: 72px;
         --pad-v: 160px;
         --t-gigante: clamp(3.8rem, 17vw, 20rem);
-        --t-pagina: clamp(3.8rem, 17vw, 20rem);
+        --t-pagina: clamp(3.8rem, 15vw, 20rem);
         --t-nome-rodape: clamp(3.8rem, 17vw, 20rem);
         --t-titulo: clamp(3.5rem, 11vw, 15rem);
         --t-lista: clamp(1.8rem, 3.4vw, 4.4rem);
