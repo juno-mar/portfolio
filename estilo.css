@@ -1,0 +1,1669 @@
+/* Cores da paleta e tamanhos. Os tamanhos estão em variáveis para as
+   media queries só terem de mudar o valor aqui, e não regra a regra. */
+:root {
+    --creme: #FCFFDD;
+    --preto: #000000;
+    --lima: #CDDE00;
+    --azul: #0000FF;
+    --fonte-display: "Syne", "Gill Sans", "Gill Sans MT", Calibri, "Trebuchet MS", sans-serif;
+    --fonte-texto: "Gill Sans", "Gill Sans MT", Calibri, "Trebuchet MS", sans-serif;
+    --gap: 8px;
+    --margem: 20px;
+    --pad-v: 64px;
+    --t-gigante: clamp(2.8rem, 21vw, 15rem);
+    --t-pagina: clamp(2.8rem, 14vw, 15rem);
+    --t-titulo: 10vw;
+    --t-nome-rodape: clamp(2.8rem, 14vw, 15rem);
+    --t-chamada: 8vw;
+    --t-lista: 7vw;
+    --t-texto: 1rem;
+    --t-etiqueta: 0.72rem;
+}
+
+/* O padding e a borda passam a contar dentro da largura: sem isto os spans
+   da grelha somavam mais de 100% e a linha partia. */
+* {
+    box-sizing: border-box;
+    margin: 0;
+    padding: 0;
+}
+
+body {
+    background-color: var(--creme);
+    color: var(--preto);
+    font-family: var(--fonte-texto);
+    font-size: var(--t-texto);
+    line-height: 1.45;
+}
+
+a {
+    color: inherit;
+    text-decoration: none;
+}
+
+ul {
+    list-style: none;
+}
+
+/* As imagens ocupam a largura do bloco onde estão e nunca saem dele.
+   O object-fit: cover evita que deformem quando a caixa tem proporção fixa. */
+img {
+    display: block;
+    width: 100%;
+    height: auto;
+    object-fit: cover;
+    object-position: top;
+}
+
+button {
+    font: inherit;
+    color: inherit;
+    background: none;
+    border: 0;
+    cursor: pointer;
+}
+
+/* Contorno visível para quem navega com o teclado. */
+a:focus-visible,
+button:focus-visible,
+summary:focus-visible {
+    outline: 3px solid var(--azul);
+    outline-offset: 3px;
+}
+
+
+/* --- Tipografia --- */
+
+h1, h2 {
+    font-family: var(--fonte-display);
+    font-weight: 800;
+    line-height: 0.9;
+    letter-spacing: -0.04em;
+}
+
+.titulo-secao {
+    font-size: var(--t-titulo);
+}
+
+/* Palavra em itálico leve que contrasta com a Syne nos títulos. */
+.italico {
+    font-family: var(--fonte-texto);
+    font-style: italic;
+    font-weight: 300;
+    letter-spacing: -0.02em;
+}
+
+.frase-destaque {
+    font-size: var(--t-chamada);
+    line-height: 1.02;
+}
+
+.etiqueta {
+    font-family: var(--fonte-display);
+    font-size: var(--t-etiqueta);
+    font-weight: 600;
+    text-transform: uppercase;
+    letter-spacing: 0.14em;
+}
+
+/* Limite de largura para as linhas de texto não ficarem compridas demais
+   nos ecrãs grandes. */
+.texto-corrido {
+    max-width: 26em;
+    font-size: 0.9rem;
+}
+
+.titulo-pagina {
+    font-family: var(--fonte-display);
+    font-weight: 800;
+    font-size: var(--t-pagina);
+    line-height: 0.85;
+    letter-spacing: -0.05em;
+}
+
+
+/* --- Grelha em Flexbox ---
+   Nível 1: o main (.pagina) empilha as secções em coluna.
+   Nível 2: .secao (coluna) empilha as linhas da secção.
+   Nível 3: .linha passa a row a partir dos 768px e distribui os blocos.
+   Nível 4: .bloco (coluna) empilha o conteúdo de cada bloco. */
+
+.pagina {
+    display: flex;
+    flex-direction: column;
+}
+
+/* Secções: a altura vem do padding e do conteúdo, não de 100vh,
+   para o texto nunca ficar cortado num ecrã baixo. */
+.secao {
+    display: flex;
+    flex-direction: column;
+    justify-content: flex-start;
+    gap: 32px;
+    padding-top: var(--pad-v);
+    padding-bottom: var(--pad-v);
+    padding-left: var(--margem);
+    padding-right: var(--margem);
+}
+
+.secao-curta {
+    --pad-v: 40px;
+}
+
+/* No telemóvel o main-axis é vertical: os blocos ficam uns por baixo dos outros. */
+.linha {
+    display: flex;
+    flex-direction: column;
+    flex-wrap: wrap;
+    gap: var(--gap);
+    width: 100%;
+    max-width: 1700px;
+    margin-left: auto;
+    margin-right: auto;
+}
+
+.centrar { justify-content: center; }
+
+/* min-width: 0 impede que uma palavra comprida alargue o bloco
+   e provoque deslocamento horizontal. */
+.linha > .bloco {
+    flex: 0 0 auto;
+    width: 100%;
+    min-width: 0;
+    max-width: 100%;
+}
+
+.bloco {
+    display: flex;
+    flex-direction: column;
+    gap: 16px;
+}
+
+/* Spans: cada classe só guarda o número de colunas numa variável.
+   d = computador (12 colunas), t = tablet (8 colunas). A conta da largura
+   está nas media queries, por isso não é preciso uma classe por cada span
+   em cada ecrã (na 1.ª parte eram as .col-N). */
+.d1 { --d: 1; }
+.d2 { --d: 2; }
+.d3 { --d: 3; }
+.d4 { --d: 4; }
+.d5 { --d: 5; }
+.d6 { --d: 6; }
+.d7 { --d: 7; }
+.d8 { --d: 8; }
+.d9 { --d: 9; }
+.d10 { --d: 10; }
+.d11 { --d: 11; }
+.d12 { --d: 12; }
+
+.t1 { --t: 1; }
+.t2 { --t: 2; }
+.t3 { --t: 3; }
+.t4 { --t: 4; }
+.t5 { --t: 5; }
+.t6 { --t: 6; }
+.t7 { --t: 7; }
+.t8 { --t: 8; }
+
+/* Empurra o bloco para a direita da linha (o menu no hero). */
+.direita {
+    margin-left: auto;
+}
+
+.direita .botao {
+    justify-content: flex-end;
+}
+
+/* order: no telemóvel o retrato sobe para cima do texto
+   (o HTML continua com o texto primeiro, que é o mais importante). */
+.primeiro-telemovel {
+    order: -1;
+}
+
+
+/* --- Fundos de cor --- */
+
+.fundo-creme {
+    background-color: var(--creme);
+    color: var(--preto);
+}
+
+.fundo-preto {
+    background-color: var(--preto);
+    color: var(--creme);
+}
+
+.fundo-verde {
+    background-color: var(--lima);
+    color: var(--preto);
+}
+
+.fundo-azul {
+    background-color: var(--azul);
+    color: var(--creme);
+}
+
+
+/* --- Botões --- */
+
+.botao {
+    display: flex;
+}
+
+/* No telemóvel o botão ocupa a largura toda: é mais fácil de carregar com o dedo.
+   O translate vem do JS (botão magnético) e é separado do transform do hover. */
+.botao a {
+    display: inline-flex;
+    align-items: center;
+    gap: 12px;
+    padding: 16px 30px;
+    background-color: var(--preto);
+    color: var(--lima);
+    border-radius: 999px;
+    font-family: var(--fonte-display);
+    font-size: 0.9rem;
+    font-weight: 800;
+    text-transform: uppercase;
+    letter-spacing: 0.08em;
+    width: 100%;
+    justify-content: center;
+    translate: var(--mx, 0px) var(--my, 0px);
+    /* Exceção à regra de só animar cor, opacidade e transform: o gap e o border-radius
+       animam de propósito (a seta afasta-se do texto e os cantos arredondam).
+       O botão é pequeno e não empurra nada à volta. O translate é o íman do rato (é um transform). */
+    transition: background-color 0.35s ease, color 0.35s ease,
+                transform 0.35s cubic-bezier(0.2, 0.7, 0.2, 1),
+                gap 0.35s ease, border-radius 0.35s ease,
+                translate 0.25s ease-out;
+}
+
+.botao a:hover {
+    text-decoration: none;
+    background-color: var(--azul);
+    color: var(--creme);
+    transform: translateY(-5px) rotate(-1.5deg);
+    gap: 22px;
+    border-radius: 16px;
+}
+
+.botao .seta {
+    display: inline-block;
+    transition: transform 0.35s ease;
+    transition-delay: 0.08s;
+}
+
+.botao a:hover .seta {
+    transform: translateX(8px);
+}
+
+/* Nos fundos escuros o botão troca para lima, senão desaparecia. */
+.fundo-preto .botao a,
+.fundo-azul .botao a {
+    background-color: var(--lima);
+    color: var(--preto);
+}
+
+.fundo-preto .botao a:hover,
+.fundo-azul .botao a:hover {
+    background-color: var(--creme);
+    color: var(--azul);
+}
+
+.fundo-verde .botao a {
+    background-color: var(--preto);
+    color: var(--lima);
+}
+
+
+/*CABEÇALHO (logótipo e menu)*/
+
+.logo {
+    display: flex;
+}
+
+.logo a {
+    display: block;
+    padding: 4px 0;
+    transition: transform 0.4s cubic-bezier(0.2, 0.7, 0.2, 1);
+}
+
+.logo a:hover {
+    transform: rotate(-4deg) scale(1.06);
+}
+
+/* O logótipo cresce com o ecrã mas tem mínimo e máximo. */
+.logo img {
+    width: clamp(84px, 9vw, 132px);
+    height: auto;
+}
+
+/* Barra preta do menu: em row com wrap, para os links passarem para baixo
+   se não couberem a 320px. */
+.bloco-menu {
+    flex-direction: row;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: 8px 24px;
+    padding: 14px;
+    background-color: var(--preto);
+    color: var(--lima);
+    font-family: var(--fonte-display);
+    font-size: 0.75rem;
+    font-weight: 600;
+    text-transform: uppercase;
+    letter-spacing: 0.04em;
+}
+
+.menu {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 0 28px;
+}
+
+/* Com o Home são 4 links: no telemóvel o gap é menor e o space-between
+   espalha-os pela caixa preta, para caberem numa linha até aos 320px. */
+/* Menu de telemóvel (só com CSS)
+   No telemóvel, a caixa preta mostra só "Menu" e o ícone. A checkbox escondida
+   guarda o estado: carregar no <label> marca-a, e o seletor :checked ~ .menu
+   (irmão seguinte) mostra os links. */
+
+/* A checkbox não se vê, mas continua a receber o foco do teclado
+   (com display: none deixava de dar para a abrir com o Tab + Espaço). */
+.menu-check {
+    appearance: none;
+    width: 0;
+    height: 0;
+    margin: 0;
+}
+
+/* "Menu" à esquerda e o ícone à direita, na largura toda da caixa. */
+.menu-botao {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    width: 100%;
+    padding: 6px 0;
+    cursor: pointer;
+}
+
+.menu-check:focus-visible + .menu-botao {
+    outline: 3px solid var(--lima);
+    outline-offset: 4px;
+}
+
+/* Com a caixa verde, o contorno de foco passa a preto para se continuar a ver. */
+.menu-check:checked:focus-visible + .menu-botao {
+    outline-color: var(--preto);
+}
+
+/* As três riscas do ícone, empilhadas em coluna. */
+.menu-icone {
+    display: flex;
+    flex-direction: column;
+    gap: 5px;
+}
+
+.menu-icone span {
+    display: block;
+    width: 24px;
+    height: 2px;
+    background-color: var(--lima);
+    transition: transform 0.3s ease, opacity 0.2s ease;
+}
+
+/* Aberto: a risca do meio some e as outras cruzam-se num X. */
+.menu-check:checked + .menu-botao .menu-icone span:nth-child(1) {
+    transform: translateY(7px) rotate(45deg);
+}
+
+.menu-check:checked + .menu-botao .menu-icone span:nth-child(2) {
+    opacity: 0;
+}
+
+.menu-check:checked + .menu-botao .menu-icone span:nth-child(3) {
+    transform: translateY(-7px) rotate(-45deg);
+}
+
+/* Fechado, a lista não aparece. */
+.bloco-menu .menu {
+    display: none;
+}
+
+/* Aberto: a caixa toda passa a verde (o :has() deixa estilizar o <nav>
+   a partir da checkbox que está dentro dele) e o ícone fica preto. */
+.bloco-menu:has(.menu-check:checked) {
+    background-color: var(--lima);
+    color: var(--preto);
+}
+
+.menu-check:checked + .menu-botao .menu-icone span {
+    background-color: var(--preto);
+}
+
+/* Os links em Syne gigante, um por linha, a ocupar a largura toda. */
+.menu-check:checked ~ .menu {
+    display: flex;
+    flex-direction: column;
+    flex: 0 0 100%;
+    padding: 8px 0 12px;
+}
+
+.menu-check:checked ~ .menu a {
+    font-size: clamp(1.8rem, 9.5vw, 3.4rem);
+    font-weight: 800;
+    text-transform: none;
+    letter-spacing: -0.04em;
+    line-height: 1.05;
+    padding: 4px 0;
+}
+
+.menu-check:checked ~ .menu a:hover,
+.menu-check:checked ~ .menu a.pagina-atual {
+    color: var(--azul);
+}
+
+/* Os links entram um a um (só opacidade e transform). */
+.menu-check:checked ~ .menu li {
+    animation: menu-entra 0.4s ease both;
+}
+
+.menu-check:checked ~ .menu li:nth-child(2) { animation-delay: 0.05s; }
+.menu-check:checked ~ .menu li:nth-child(3) { animation-delay: 0.1s; }
+.menu-check:checked ~ .menu li:nth-child(4) { animation-delay: 0.15s; }
+
+@keyframes menu-entra {
+    from { opacity: 0; transform: translateY(12px); }
+    to   { opacity: 1; transform: translateY(0); }
+}
+
+/* O padding aumenta a área de toque dos links. */
+.bloco-menu a,
+.menu a {
+    display: inline-block;
+    padding: 8px 0;
+    transition: color 0.3s ease, transform 0.3s ease;
+}
+
+.bloco-menu a:hover,
+.menu a:hover {
+    color: var(--creme);
+    transform: translateY(-3px);
+}
+
+/* Página em que se está, assinalada no menu. */
+.menu a.pagina-atual {
+    color: var(--creme);
+    text-decoration: underline;
+    text-decoration-thickness: 2px;
+    text-underline-offset: 6px;
+}
+
+/* Topo das páginas Work e Info: o título fica mais perto do menu. */
+.topo-pagina {
+    padding-top: 24px;
+    padding-bottom: 32px;
+}
+
+/* A secção a seguir ao cabeçalho não repete o espaço de cima. */
+.sem-espaco-topo {
+    padding-top: 0;
+}
+
+/* Linha do título: no telemóvel o título e o botão ficam empilhados. */
+.linha-titulo {
+    gap: 20px;
+}
+
+/* Botão voltar: mais pequeno e discreto que os outros. */
+.bloco-voltar .botao a {
+    width: auto;
+    padding: 10px 20px;
+    font-size: 0.75rem;
+    gap: 8px;
+}
+
+.bloco-voltar .botao a:hover {
+    gap: 14px;
+}
+
+
+/* HERO (homepage) + animação de entrada */
+
+.topo-homepage {
+    padding-top: 24px;
+    justify-content: flex-start;
+    gap: 40px;
+}
+
+/* O nome em coluna: "Juno" à esquerda e "Frias." encostado à direita
+   com align-self (cross-axis). */
+.nome-gigante {
+    flex-direction: column;
+    align-items: flex-start;
+    gap: 0;
+}
+
+.nome-juno {
+    font-size: var(--t-gigante);
+    line-height: 0.82;
+}
+
+.nome-frias {
+    font-size: var(--t-gigante);
+    line-height: 0.9;
+    color: var(--azul);
+    align-self: flex-end;
+}
+
+.tagline {
+    font-size: 0.8rem;
+    max-width: 16em;
+}
+
+/* Intro da primeira visita: o fundo passa de preto a creme
+   e o nome muda de cor ao mesmo tempo. */
+.topo-homepage-intro {
+    animation: intro-fundo 1.6s ease 2.2s both;
+}
+
+.topo-homepage-intro .nome-juno {
+    animation: entra 1.5s cubic-bezier(0.2, 0.7, 0.2, 1) 0.4s both,
+               intro-cor-a 1.6s ease 2.2s both;
+}
+
+.topo-homepage-intro .nome-frias {
+    animation: entra 1.5s cubic-bezier(0.2, 0.7, 0.2, 1) 0.9s both,
+               intro-cor-b 1.6s ease 2.2s both;
+}
+
+/* Logótipo, frase e menu só entram depois do nome. */
+.intro-1 { animation-delay: 3.1s; }
+.intro-2 { animation-delay: 3.4s; }
+.intro-3 { animation-delay: 3.7s; }
+
+/* Na segunda visita (mesma sessão) a intro não volta a correr. */
+.sem-intro .topo-homepage-intro,
+.sem-intro .topo-homepage-intro .nome-juno,
+.sem-intro .topo-homepage-intro .nome-frias,
+.sem-intro .intro-1,
+.sem-intro .intro-2,
+.sem-intro .intro-3 {
+    animation: none;
+}
+
+@keyframes intro-fundo {
+    from { background-color: var(--preto); }
+    to   { background-color: var(--creme); }
+}
+
+@keyframes intro-cor-a {
+    from { color: var(--creme); }
+    to   { color: var(--preto); }
+}
+
+@keyframes intro-cor-b {
+    from { color: var(--lima); }
+    to   { color: var(--azul); }
+}
+
+
+/* FRASE DE IMPACTO (o que faço, sobre o padrão do logótipo) */
+
+/* O padrão é decoração, por isso vai no CSS e não num <img>.
+   Aqui não uso cover: o background-repeat repete o mosaico do logótipo
+   (440x220px) por toda a secção.
+   O background-color fica por baixo caso a imagem não carregue. */
+.impacto {
+    justify-content: center;
+    min-height: 60vh;
+    background-color: var(--azul);
+    background-image: url("imagens/padrao-logo.png");
+    background-repeat: repeat;
+    background-size: 220px 110px;
+    background-position: 0 0;
+    text-align: center;
+    /* as letras empurradas podem sair da secção: corta-as aqui para não haver scroll lateral */
+    overflow: hidden;
+    /* EXCEÇÃO à regra de animar só cor, opacidade e transform: o padrão desliza
+       pelo background-position, porque é um fundo (não há elemento para mover). */
+    animation: padrao-desliza 18s linear infinite;
+}
+
+/* Anda exatamente um mosaico (220x110px) e recomeça: o salto não se vê. */
+@keyframes padrao-desliza {
+    from { background-position: 0 0; }
+    to { background-position: 220px 110px; }
+}
+
+/* A coluna do bloco centra a frase e o texto no eixo transversal. */
+.impacto .bloco {
+    align-items: center;
+}
+
+/* .impacto à frente ganha à .frase-destaque, que muda de tamanho nas media queries. */
+.impacto .frase-impacto {
+    font-family: var(--fonte-display);
+    /* "Basicamente," letra a letra (sem kerning) mede cerca de 10,5em: 7vw é o máximo
+       para caber no bloco sem deslocamento horizontal, dos 320 aos 1440px. */
+    font-size: clamp(1.5rem, 7vw, 6.4rem);
+    font-weight: 800;
+    line-height: 0.95;
+    letter-spacing: -0.04em;
+}
+
+/* Cada palavra não parte a meio, mesmo com as letras em inline-block. */
+.mexe {
+    display: inline-block;
+    white-space: nowrap;
+}
+
+/* Cada letra é um span do JS. O transform junta duas coisas:
+   --rx/--ry/--rr: a posição desarrumada, multiplicada por --caos (1 = desarrumado, 0 = no sítio);
+   --mx/--my/--mr: o empurrão do rato ou do dedo. Sem JS, tudo vale 0 e a frase fica normal. */
+.letra {
+    display: inline-block;
+    transform:
+        translate(calc(var(--rx, 0em) * var(--caos, 0) + var(--mx, 0px)),
+                  calc(var(--ry, 0em) * var(--caos, 0) + var(--my, 0px)))
+        rotate(calc(var(--rr, 0deg) * var(--caos, 0) + var(--mr, 0deg)));
+}
+
+/* Texto para leitores de ecrã: as letras soltas estão escondidas (aria-hidden)
+   e este span lê a palavra inteira. Fica com 1px e recortado, sem position. */
+.so-leitor {
+    display: inline-block;
+    width: 1px;
+    height: 1px;
+    margin: -1px;
+    overflow: hidden;
+    clip-path: inset(50%);
+    white-space: nowrap;
+}
+
+.impacto-texto {
+    max-width: 30em;
+    font-size: 1rem;
+}
+
+/* SOBRE (retrato)*/
+
+.retrato {
+    margin: 0;
+}
+
+/* Proporção 4:5 fixa com cover: o retrato nunca deforma.
+   O border-radius com / faz o arco em cima. */
+.retrato img {
+    aspect-ratio: 4 / 5;
+    object-fit: cover;
+    border-radius: 45% 45% 24px 24px / 30% 30% 24px 24px;
+}
+
+
+/* PROJETOS (categorias da homepage + pré-visualização) */
+
+.lista-categorias {
+    display: flex;
+    flex-direction: column;
+    border-top: 2px solid var(--preto);
+}
+
+.lista-categorias li {
+    border-bottom: 2px solid var(--preto);
+}
+
+/* Nome à esquerda e número à direita (space-between); com wrap,
+   o número desce de linha se o nome for comprido no telemóvel. */
+.lista-categorias a {
+    overflow-wrap: break-word;
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: space-between;
+    align-items: baseline;
+    gap: 8px var(--gap);
+    padding: 16px 0;
+    font-family: var(--fonte-display);
+    font-size: var(--t-lista);
+    font-weight: 800;
+    letter-spacing: -0.03em;
+    transition: color 0.3s ease;
+}
+
+.lista-categorias a:hover {
+    color: var(--azul);
+}
+
+/* O nome desliza com transform (e não com padding) para não empurrar o resto da linha. */
+.lista-categorias a > span:first-child {
+    transition: transform 0.4s cubic-bezier(0.2, 0.7, 0.2, 1);
+}
+
+.lista-categorias a:hover > span:first-child {
+    transform: translateX(28px);
+}
+
+.lista-categorias .numero-projetos {
+    display: flex;
+    gap: 14px;
+    font-family: var(--fonte-texto);
+    font-size: 1rem;
+    font-weight: 400;
+    letter-spacing: 0;
+    transition: transform 0.4s ease;
+    transition-delay: 0.12s;
+}
+
+.lista-categorias a:hover .numero-projetos {
+    transform: translateX(-12px);
+}
+
+/* Pré-visualização: as quatro imagens estão empilhadas em coluna,
+   mas só uma tem altura; as outras ficam com max-height: 0. */
+.imagens-categorias {
+    display: flex;
+    flex-direction: column;
+    border-radius: 18px;
+    overflow: hidden;
+}
+
+/* Exceção: aqui anima o max-height (de 0 ao tamanho real) porque a imagem
+   tem de abrir espaço na página; com transform ficava um buraco vazio. */
+.imagens-categorias img {
+    aspect-ratio: 4 / 5;
+    object-fit: cover;
+    max-height: 0;
+    opacity: 0;
+    transition: max-height 0.4s cubic-bezier(0.2, 0.7, 0.2, 1), opacity 0.4s ease;
+    transition-delay: 0.08s;
+}
+
+.imagens-categorias img:first-child {
+    max-height: 700px;
+    opacity: 1;
+}
+
+/* Com o rato numa categoria, esconde todas e mostra só a imagem dessa categoria. */
+.projetos:has(.lista-categorias a:hover) .imagens-categorias img {
+    max-height: 0;
+    opacity: 0;
+}
+
+.projetos:has(.lista-categorias li:nth-child(1) a:hover) .imagens-categorias img:nth-child(1),
+.projetos:has(.lista-categorias li:nth-child(2) a:hover) .imagens-categorias img:nth-child(2),
+.projetos:has(.lista-categorias li:nth-child(3) a:hover) .imagens-categorias img:nth-child(3),
+.projetos:has(.lista-categorias li:nth-child(4) a:hover) .imagens-categorias img:nth-child(4) {
+    max-height: 700px;
+    opacity: 1;
+}
+
+
+/* GALERIA*/
+
+.secao-sem-margens {
+    padding-left: 0;
+    padding-right: 0;
+}
+
+.com-margem {
+    margin-top: 40px;
+    margin-bottom: 40px;
+    padding-left: var(--margem);
+    padding-right: var(--margem);
+}
+
+.frase-galeria {
+    font-size: clamp(2.4rem, 8vw, 9rem);
+    line-height: 0.95;
+    text-align: center;
+}
+
+.cartao-projeto {
+    display: flex;
+    flex-direction: column;
+    margin: 0;
+    gap: 10px;
+}
+
+/* O overflow: hidden deixa a imagem crescer no hover sem sair da moldura. */
+.cartao-projeto .moldura-imagem {
+    overflow: hidden;
+    border-radius: 16px;
+}
+
+/* As imagens já vêm em 4:5, por isso aparecem inteiras, sem corte.
+   Exceção: o filter também anima (no hover a imagem fica mais saturada);
+   não mexe no layout, só no aspeto da imagem. */
+.cartao-projeto img {
+    width: 100%;
+    height: auto;
+    transition: transform 0.4s cubic-bezier(0.2, 0.7, 0.2, 1), filter 0.4s ease;
+    transition-delay: 0.05s;
+}
+
+.cartao-projeto:hover img {
+    transform: scale(1.07) rotate(-1deg);
+    filter: saturate(1.25);
+}
+
+.cartao-projeto figcaption {
+    font-family: var(--fonte-display);
+    font-size: 0.8rem;
+    font-weight: 600;
+    text-transform: uppercase;
+    letter-spacing: 0.1em;
+    transition: transform 0.4s ease, color 0.4s ease;
+    transition-delay: 0.15s;
+}
+
+.cartao-projeto:hover figcaption {
+    transform: translateX(10px);
+    color: var(--lima);
+}
+
+/* A faixa esconde o que sai dos lados: assim a página não ganha
+   deslocamento horizontal. */
+.galeria-faixa {
+    display: flex;
+    width: 100%;
+    overflow: hidden;
+}
+
+/* A pista tem dois grupos iguais lado a lado. Ao andar -50% o segundo grupo
+   fica onde estava o primeiro e a volta não se nota. */
+.faixa-movimento {
+    display: flex;
+    flex: 0 0 auto;
+    width: max-content;
+    animation: marquee 50s linear infinite;
+}
+
+.faixa-baixo .faixa-movimento {
+    animation-direction: reverse;
+}
+
+/* Sem JS, a faixa para com o rato por cima (com JS abranda devagar). */
+html:not(.js) .galeria-faixa:hover .faixa-movimento {
+    animation-play-state: paused;
+}
+
+/* flex: 0 0 auto: os cartões não encolhem para caber, a faixa é que anda. */
+.faixa-cartazes {
+    display: flex;
+    flex: 0 0 auto;
+    align-items: flex-end;
+    gap: var(--gap);
+    padding-right: var(--gap);
+}
+
+.faixa-item {
+    flex: 0 0 auto;
+    width: clamp(170px, 20vw, 320px);
+}
+
+.faixa-item a {
+    display: block;
+}
+
+@keyframes marquee {
+    from { transform: translateX(0); }
+    to   { transform: translateX(-50%); }
+}
+
+
+/* SKILLS (acordeão com <details>)*/
+
+.skills {
+    display: flex;
+    flex-direction: column;
+}
+
+.skills details {
+    border-top: 2px solid var(--creme);
+}
+
+.skills details:last-child {
+    border-bottom: 2px solid var(--creme);
+}
+
+.skills summary {
+    overflow-wrap: break-word;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    gap: var(--gap);
+    padding: 16px 0;
+    font-family: var(--fonte-display);
+    /* min(): em ecrãs de 320px a palavra "Competências" + o "+" não cabiam;
+       com 6.6vw cabem, e a partir de ~400px volta o tamanho normal. */
+    font-size: min(var(--t-lista), 6.6vw);
+    font-weight: 800;
+    letter-spacing: -0.03em;
+    cursor: pointer;
+    list-style: none;
+    transition: color 0.3s ease;
+}
+
+/* Tira o triângulo do <summary> no Safari (o + faz esse papel). */
+.skills summary::-webkit-details-marker {
+    display: none;
+}
+
+.skills summary:hover {
+    color: var(--lima);
+}
+
+/* O nome da skill desliza com transform: o + fica no sítio. */
+.skills summary > span:first-child {
+    transition: transform 0.4s ease;
+}
+
+.skills summary:hover > span:first-child {
+    transform: translateX(20px);
+}
+
+/* Caixa fixa para o + rodar sem sair do ecrã. */
+.skills .icone-mais {
+    display: inline-flex;
+    justify-content: center;
+    flex-shrink: 0;
+    width: 1em;
+    margin-right: 0.3em;
+    transition: transform 0.4s cubic-bezier(0.2, 0.7, 0.2, 1);
+}
+
+.skills details[open] .icone-mais {
+    transform: rotate(45deg);
+}
+
+/* As skills são etiquetas em row com wrap: passam para a linha de baixo quando não cabem. */
+.skills ul {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 10px;
+    padding: 4px 0 24px;
+}
+
+.skills details[open] ul {
+    animation: entra 0.5s ease both;
+}
+
+.skills li {
+    padding: 6px 18px;
+    border: 2px solid var(--creme);
+    border-radius: 999px;
+    font-size: 1rem;
+    transition: background-color 0.3s ease, color 0.3s ease, transform 0.3s ease;
+}
+
+.skills li:hover {
+    background-color: var(--lima);
+    color: var(--preto);
+    transform: translateY(-3px);
+}
+
+.frase-skills {
+    font-family: var(--fonte-display);
+    font-size: clamp(1.4rem, 2.6vw, 2.6rem);
+    font-weight: 800;
+    line-height: 1.08;
+    text-transform: uppercase;
+    letter-spacing: -0.02em;
+}
+
+
+/* CONTACTOS */
+
+/* overflow-wrap: o email é uma palavra só e partia o layout a 320px. */
+.links-contacto {
+    overflow-wrap: break-word;
+    display: flex;
+    flex-direction: column;
+    gap: 0;
+    font-family: var(--fonte-display);
+    font-size: 1.15rem;
+    font-weight: 800;
+    letter-spacing: -0.03em;
+}
+
+.links-contacto a {
+    display: inline-block;
+    padding: 8px 0;
+    transition: transform 0.4s cubic-bezier(0.2, 0.7, 0.2, 1), color 0.3s ease;
+}
+
+.links-contacto a:hover {
+    color: var(--azul);
+    transform: translateX(14px);
+}
+
+
+/* WORK (filtros, lista de projetos, palco e detalhe) */
+
+/* Chips das categorias em row com wrap. */
+.filtros {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 12px;
+}
+
+.filtro {
+    padding: 10px 24px;
+    border: 2px solid var(--preto);
+    border-radius: 999px;
+    font-family: var(--fonte-display);
+    font-size: 0.85rem;
+    font-weight: 800;
+    text-transform: uppercase;
+    letter-spacing: 0.06em;
+    transition: background-color 0.3s ease, color 0.3s ease, transform 0.3s ease;
+}
+
+.filtro:hover {
+    background-color: var(--lima);
+    transform: translateY(-3px);
+}
+
+.filtro.ativo {
+    background-color: var(--preto);
+    color: var(--lima);
+}
+
+/* No telemóvel a lista de projetos são etiquetas em row com wrap,
+   para não ocupar o ecrã todo antes da imagem. */
+.lista-projetos {
+    display: flex;
+    flex-direction: row;
+    flex-wrap: wrap;
+    gap: 8px;
+}
+
+.lista-projetos li {
+    border: 2px solid var(--preto);
+    border-radius: 999px;
+}
+
+/* O filtro esconde os projetos de outras categorias com o atributo hidden. */
+.lista-projetos li[hidden] {
+    display: none;
+}
+
+.botao-projeto {
+    overflow-wrap: break-word;
+    display: flex;
+    justify-content: space-between;
+    align-items: baseline;
+    gap: var(--gap);
+    width: 100%;
+    padding: 8px 16px;
+    text-align: left;
+    font-family: var(--fonte-display);
+    font-size: 1rem;
+    font-weight: 800;
+    letter-spacing: -0.02em;
+    transition: color 0.3s ease, background-color 0.3s ease;
+}
+
+/* O título do projeto desliza com transform (o deslize só liga a partir de 768px). */
+.botao-projeto > span:first-child {
+    transition: transform 0.4s cubic-bezier(0.2, 0.7, 0.2, 1);
+}
+
+.botao-projeto:hover {
+    color: var(--azul);
+}
+
+.botao-projeto.ativo {
+    background-color: var(--preto);
+    color: var(--lima);
+    border-radius: 999px;
+}
+
+/* A seta só aparece na lista vertical (a partir de 768px). */
+.botao-projeto .seta {
+    display: none;
+    opacity: 0;
+    transform: translateX(-10px);
+    transition: opacity 0.3s ease, transform 0.4s ease;
+    transition-delay: 0.1s;
+}
+
+.botao-projeto:hover .seta,
+.botao-projeto.ativo .seta {
+    opacity: 1;
+    transform: translateX(0);
+}
+
+/* O palco fica com a altura da imagem (align-self: flex-start) e não estica
+   com a lista ao lado, para não aparecer fundo atrás da fotografia. */
+.imagem-projeto {
+    align-self: flex-start;
+    margin: 0;
+    border-radius: 28px;
+    overflow: hidden;
+}
+
+.imagem-projeto img {
+    width: 100%;
+    height: auto;
+    aspect-ratio: 4 / 5;
+    object-fit: cover;
+}
+
+.imagem-projeto img.troca {
+    animation: entra 0.6s cubic-bezier(0.2, 0.7, 0.2, 1) both;
+}
+
+.detalhe-projeto h2 {
+    overflow-wrap: break-word;
+    font-size: 1.5rem;
+}
+
+.detalhe-projeto .etiqueta {
+    color: var(--azul);
+}
+
+.tags {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 8px;
+}
+
+.tags li {
+    padding: 4px 14px;
+    border: 2px solid var(--preto);
+    border-radius: 999px;
+    font-size: 0.9rem;
+}
+
+
+/* INFO (ficha e briefing) */
+
+.ficha-info {
+    display: flex;
+    flex-direction: column;
+    gap: 14px;
+}
+
+.ficha-info li {
+    display: flex;
+    flex-direction: column;
+    gap: 2px;
+    padding-bottom: 12px;
+    border-bottom: 2px solid var(--preto);
+}
+
+.ficha-info strong {
+    font-family: var(--fonte-display);
+    font-size: 1.2rem;
+    font-weight: 800;
+    letter-spacing: -0.02em;
+}
+
+.briefing {
+    display: flex;
+    flex-direction: column;
+    border-top: 2px solid var(--preto);
+}
+
+/* Pergunta à esquerda e resposta à direita; com wrap, a resposta
+   desce para baixo da pergunta quando não há espaço. */
+.briefing li {
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: space-between;
+    gap: 6px var(--gap);
+    padding: 14px 0;
+    border-bottom: 2px solid var(--preto);
+    transition: color 0.3s ease;
+}
+
+.briefing li:hover {
+    color: var(--azul);
+}
+
+/* Só o título desliza; a resposta continua encostada à direita. */
+.briefing strong {
+    font-family: var(--fonte-display);
+    font-weight: 800;
+    letter-spacing: -0.02em;
+    transition: transform 0.4s ease;
+}
+
+.briefing li:hover strong {
+    transform: translateX(16px);
+}
+
+
+/* RODAPÉ */
+
+.bloco-rodape {
+    padding: 16px 0;
+    border-top: 2px solid var(--lima);
+    font-family: var(--fonte-display);
+    font-size: 0.9rem;
+    font-weight: 600;
+    text-transform: uppercase;
+    letter-spacing: 0.08em;
+    color: var(--lima);
+}
+
+/* Área de toque do email. */
+.bloco-rodape > a {
+    display: inline-block;
+    padding: 6px 0;
+}
+
+.bloco-rodape .menu a:hover,
+.bloco-rodape a:hover {
+    color: var(--creme);
+}
+
+/* Nome gigante: as duas palavras em coluna, "Frias." encostado à direita. */
+.nome-rodape {
+    flex-direction: column;
+    align-items: flex-start;
+    gap: 0;
+    font-family: var(--fonte-display);
+    font-size: var(--t-nome-rodape);
+    font-weight: 800;
+    line-height: 0.85;
+    letter-spacing: -0.05em;
+    color: var(--lima);
+}
+
+.nome-rodape .italico {
+    color: var(--creme);
+    text-transform: none;
+    align-self: flex-end;
+}
+
+
+/* ANIMAÇÕES (entradas, scroll, parallax e cursor) */
+
+@keyframes entra {
+    from {
+        opacity: 0;
+        transform: translateY(24px);
+    }
+    to {
+        opacity: 1;
+        transform: translateY(0);
+    }
+}
+
+/* Entrada ao abrir a página, em escada com os atrasos. */
+.aparece-abrir {
+    animation: entra 0.9s cubic-bezier(0.2, 0.7, 0.2, 1) both;
+}
+
+.atraso-1 { animation-delay: 0.1s; }
+.atraso-2 { animation-delay: 0.25s; }
+.atraso-3 { animation-delay: 0.4s; }
+.atraso-4 { animation-delay: 0.55s; }
+
+/* O JS parte os títulos em palavras (.palavra) para entrarem uma a uma. */
+.palavra {
+    display: inline-block;
+}
+
+/* Entrada no scroll: só esconde se houver JS (classe .js no html);
+   sem JS fica tudo visível. Os atrasos (--base e --i) vêm do JS. */
+.js .aparece-scroll:not(.visivel) .parte,
+.js .aparece-scroll.parte:not(.visivel) {
+    opacity: 0;
+}
+
+.js .aparece-scroll.visivel .parte,
+.js .aparece-scroll.parte.visivel {
+    animation: entra 0.85s cubic-bezier(0.2, 0.7, 0.2, 1) backwards;
+    animation-delay: calc(var(--base, 0) * 140ms + var(--i, 0) * 70ms);
+}
+
+/* Parallax: o JS calcula o --py e aqui só se aplica com translate. */
+[data-prof] {
+    translate: 0 var(--py, 0px);
+}
+
+/* Cursor que segue o rato. Sem position: o contentor tem 0px e fica no fim
+   do body; o JS move a bola com transform. pointer-events: none deixa
+   clicar no que está por baixo. */
+.cursor-host {
+    display: flex;
+    width: 0;
+    height: 0;
+    pointer-events: none;
+}
+
+.cursor-seguir {
+    display: flex;
+    flex: 0 0 auto;
+    width: 0;
+    height: 0;
+    pointer-events: none;
+    opacity: 0;
+    transition: opacity 0.3s ease;
+}
+
+/* A bola tem sempre 92px e cresce com scale (transform), não com width/height:
+   18px = scale(0.2), 46px = scale(0.5), 92px = scale(1). */
+.cursor-bola {
+    display: flex;
+    flex: 0 0 auto;
+    align-items: center;
+    justify-content: center;
+    width: 92px;
+    height: 92px;
+    border-radius: 50%;
+    background-color: var(--azul);
+    color: var(--creme);
+    font-family: var(--fonte-display);
+    font-size: 0.8rem;
+    font-weight: 800;
+    letter-spacing: 0.08em;
+    transform: translate(-50%, -50%) scale(0.2);
+    transition: transform 0.35s cubic-bezier(0.2, 0.7, 0.2, 1),
+                background-color 0.3s ease, color 0.3s ease;
+}
+
+.cursor-txt {
+    opacity: 0;
+    transition: opacity 0.2s ease;
+}
+
+.cursor-seguir.lima .cursor-bola {
+    background-color: var(--lima);
+    color: var(--preto);
+}
+
+.cursor-seguir.link .cursor-bola {
+    transform: translate(-50%, -50%) scale(0.5);
+}
+
+.cursor-seguir.ver .cursor-bola {
+    transform: translate(-50%, -50%) scale(1);
+}
+
+.cursor-seguir.ver .cursor-txt {
+    opacity: 1;
+    transition-delay: 0.1s;
+}
+
+/* Só esconde o cursor do sistema quando o JS confirma que há rato. */
+html.tem-cursor,
+html.tem-cursor * {
+    cursor: none;
+}
+
+
+/* MEDIA QUERIES */
+
+/* --- Tablet: a partir de 768px (8 colunas) ---
+   Já cabem dois blocos lado a lado: as linhas passam a row. */
+@media (min-width: 768px) {
+    :root {
+        --gap: 16px;
+        --margem: 32px;
+        --pad-v: 96px;
+        --t-titulo: 11vw;
+        --t-chamada: 5.4vw;
+        --t-lista: 5vw;
+        --t-texto: 1.05rem;
+    }
+
+    .secao {
+        gap: 48px;
+    }
+
+    .topo-pagina {
+        padding-bottom: 48px;
+    }
+
+    /* O main-axis passa a horizontal. align-items: flex-start para os blocos
+       não esticarem todos até à altura do mais alto. */
+    .linha {
+        flex-direction: row;
+        align-items: flex-start;
+    }
+
+    .alinha-centro { align-items: center; }
+    .alinha-esticar { align-items: stretch; }
+
+    /* Largura de um bloco em 8 colunas:
+       (100% - 7 gaps) / 8 dá a largura de uma coluna; vezes o span,
+       mais os gaps que ficam dentro do bloco (span - 1). */
+    .linha > .bloco {
+        --span: var(--t, 8);
+        flex: 0 0 calc((100% - 7 * var(--gap)) / 8 * var(--span) + (var(--span) - 1) * var(--gap));
+        width: auto;
+    }
+
+    /* No tablet a ordem volta à do HTML. */
+    .primeiro-telemovel {
+        order: 0;
+    }
+
+    /* O nome desce para o fundo do hero (space-between na coluna).
+       85vh fica para browsers antigos; 85svh não conta com a barra do browser no telemóvel. */
+    .topo-homepage {
+        min-height: 85vh;
+        min-height: 85svh;
+        justify-content: space-between;
+    }
+
+    /* Com mais largura o padrão também cresce, para não parecer miúdo. */
+    .impacto {
+        min-height: 80vh;
+        background-size: 330px 165px;
+        animation-name: padrao-desliza-grande;
+    }
+
+    @keyframes padrao-desliza-grande {
+        from { background-position: 0 0; }
+        to { background-position: 330px 165px; }
+    }
+
+    .impacto-texto {
+        font-size: 1.15rem;
+    }
+
+    /* Cabeçalho das páginas interiores: logótipo à esquerda, menu à direita, sem partir. */
+    .topo-pagina .cabecalho-pagina {
+        flex-wrap: nowrap;
+        align-items: center;
+        justify-content: space-between;
+    }
+
+    /* A barra preta só ocupa o que precisa. */
+    .topo-pagina .linha > .bloco-menu {
+        flex: 0 0 auto;
+        width: fit-content;
+    }
+
+    /* Já há espaço: o menu volta a ter letra maior e mais ar. */
+    .bloco-menu {
+        padding: 16px 20px;
+        font-size: 0.8rem;
+        letter-spacing: 0.05em;
+    }
+
+    /* Já cabe tudo numa linha: o botão sai e os links ficam sempre à vista.
+       O :checked também é reposto, caso o menu tenha ficado aberto ao rodar o ecrã. */
+    .menu-check,
+    .menu-botao {
+        display: none;
+    }
+
+    .bloco-menu:has(.menu-check:checked) {
+        background-color: var(--preto);
+        color: var(--lima);
+    }
+
+    .bloco-menu .menu,
+    .menu-check:checked ~ .menu {
+        display: flex;
+        flex-direction: row;
+        flex: 0 1 auto;
+        gap: 0 20px;
+        padding: 0;
+    }
+
+    .menu-check:checked ~ .menu a {
+        font-size: inherit;
+        font-weight: inherit;
+        text-transform: inherit;
+        letter-spacing: inherit;
+        line-height: inherit;
+        padding: 8px 0;
+    }
+
+    .menu-check:checked ~ .menu a.pagina-atual {
+        color: var(--creme);
+    }
+
+    .menu-check:checked ~ .menu li {
+        animation: none;
+    }
+
+    /* Título gigante e botão voltar lado a lado, alinhados em baixo. */
+    .topo-pagina .linha-titulo {
+        flex-wrap: nowrap;
+        align-items: flex-end;
+        justify-content: space-between;
+    }
+
+    .topo-pagina .linha-titulo > .titulo-pagina {
+        flex: 1 1 auto;
+        width: auto;
+    }
+
+    /* O padding-bottom põe a base do botão na base das letras do título
+       (é proporcional ao tamanho do título). */
+    .topo-pagina .linha-titulo > .bloco-voltar {
+        flex: 0 0 auto;
+        width: auto;
+        padding-bottom: calc(var(--t-pagina) * 0.075);
+    }
+
+    .botao a {
+        width: auto;
+        justify-content: flex-start;
+    }
+
+    .imagens-categorias {
+        border-radius: 24px;
+    }
+
+    /* A lista de projetos passa de etiquetas a lista vertical. */
+    .lista-projetos {
+        flex-direction: column;
+        flex-wrap: nowrap;
+        gap: 0;
+        border-top: 2px solid var(--preto);
+    }
+
+    .lista-projetos li {
+        border: 0;
+        border-bottom: 2px solid var(--preto);
+        border-radius: 0;
+    }
+
+    .botao-projeto {
+        padding: 14px 0;
+        font-size: clamp(1.1rem, 1.7vw, 1.6rem);
+    }
+
+    /* Na lista vertical o projeto ativo deixa de ser etiqueta preta e fica azul. */
+    .botao-projeto.ativo {
+        background-color: transparent;
+        color: var(--azul);
+        border-radius: 0;
+    }
+
+    /* Reserva os 18px do deslize: os títulos longos não tocam na seta. */
+    .botao-projeto > span:first-child {
+        margin-right: 18px;
+    }
+
+    .botao-projeto:hover > span:first-child,
+    .botao-projeto.ativo > span:first-child {
+        transform: translateX(18px);
+    }
+
+    .botao-projeto .seta {
+        display: inline;
+    }
+
+    .links-contacto {
+        font-size: clamp(1.3rem, 2.8vw, 2.2rem);
+    }
+
+    .detalhe-projeto h2 {
+        font-size: clamp(1.3rem, 2.8vw, 2rem);
+    }
+}
+
+/* --- Computador: a partir de 1024px (12 colunas) ---
+   Cabem três blocos por linha: a grelha passa às 12 colunas dos wireframes. */
+@media (min-width: 1024px) {
+    :root {
+        --margem: 48px;
+        --pad-v: 128px;
+        --t-titulo: clamp(3.5rem, 10.5vw, 12rem);
+        --t-chamada: clamp(2rem, 4.6vw, 5rem);
+        --t-lista: clamp(1.8rem, 3.6vw, 4rem);
+        --t-texto: 1.15rem;
+    }
+
+    /* A mesma conta, agora com 12 colunas e 11 gaps. */
+    .linha > .bloco {
+        --span: var(--d, 12);
+        flex: 0 0 calc((100% - 11 * var(--gap)) / 12 * var(--span) + (var(--span) - 1) * var(--gap));
+    }
+
+    /* Cartões da galeria a alturas diferentes, para a faixa não ficar "em fila". */
+    .faixa-item:nth-child(even) { margin-bottom: 56px; }
+    .faixa-item:nth-child(3n) { margin-bottom: 24px; }
+
+    .links-contacto {
+        font-size: clamp(1.4rem, 2.6vw, 2.6rem);
+    }
+
+    .detalhe-projeto h2 {
+        font-size: clamp(1.3rem, 2.2vw, 3rem);
+    }
+}
+
+/* --- Ecrãs largos: a partir de 1360px ---
+   A grelha já não muda; abre-se mais espaço e os títulos crescem,
+   mas o texto corrido continua limitado (.texto-corrido) para se ler bem. */
+@media (min-width: 1360px) {
+    :root {
+        --gap: 24px;
+        --margem: 72px;
+        --pad-v: 160px;
+        --t-gigante: clamp(3.8rem, 17vw, 20rem);
+        --t-pagina: clamp(3.8rem, 17vw, 20rem);
+        --t-nome-rodape: clamp(3.8rem, 17vw, 20rem);
+        --t-titulo: clamp(3.5rem, 11vw, 15rem);
+        --t-lista: clamp(1.8rem, 3.4vw, 4.4rem);
+    }
+
+    .detalhe-projeto h2 {
+        font-size: clamp(1.6rem, 2.4vw, 3rem);
+    }
+}
+
+/* Movimento reduzido: fica no fim, depois das outras, para desligar
+   as animações em todos os tamanhos de ecrã. A faixa passa a deslizar à mão. */
+@media (prefers-reduced-motion: reduce) {
+    *,
+    *::before,
+    *::after {
+        animation: none !important;
+        transition-duration: 0.01ms !important;
+        transition-delay: 0s !important;
+    }
+
+    .galeria-faixa {
+        overflow-x: auto;
+    }}

@@ -1,0 +1,262 @@
+<!DOCTYPE html>
+<html lang="pt-PT">
+<head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <title>Juno Frias · Portfólio de Design de Comunicação</title>
+    <meta name="description" content="Portfólio digital de Juno Frias, estudante de Design de Comunicação.">
+
+    <!-- fonte google (syne) -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Syne:wght@600;800&display=swap" rel="stylesheet">
+
+    <!-- css -->
+    <link rel="stylesheet" href="estilo.css">
+    <!-- se a intro já foi vista nesta sessão, salta-a logo antes de a página aparecer (senão pisca o fundo preto) -->
+    <script>try{if(sessionStorage.getItem('introVista')==='1'){document.documentElement.className='sem-intro';}}catch(e){}</script>
+    <link rel="icon" type="image/svg+xml" href="imagens/favicon.svg">
+</head>
+<body>
+
+    <!-- cabeçalho + hero: logótipo, frase, menu e o nome gigante -->
+    <header class="secao fundo-creme topo-homepage topo-homepage-intro" id="topo">
+        <div class="linha alinha-centro">
+            <div class="bloco d2 t2 logo aparece-abrir intro-1">
+                <a href="index.html" aria-label="Voltar à homepage"><img src="imagens/logo.svg" alt="Logótipo de Juno Frias"></a>
+            </div>
+            <div class="bloco d4 t2 aparece-abrir intro-2">
+                <p class="tagline">Design de comunicação com expressão, escala e impacto.</p>
+            </div>
+            <nav class="bloco d5 t4 direita bloco-menu aparece-abrir intro-3" aria-label="Menu principal">
+                <!-- menu de telemóvel só com CSS: a checkbox guarda se está aberto (:checked) -->
+                <input type="checkbox" id="abrir-menu" class="menu-check">
+                <label for="abrir-menu" class="menu-botao"><span>Menu</span><span class="menu-icone" aria-hidden="true"><span></span><span></span><span></span></span></label>
+                <ul class="menu">
+                    <li><a href="index.html" class="pagina-atual" aria-current="page">Home</a></li>
+                    <li><a href="work.html">Work</a></li>
+                    <li><a href="info.html">Info</a></li>
+                    <li><a href="info.html#contactos">Contactos</a></li>
+                </ul>
+            </nav>
+        </div>
+
+        <div class="linha">
+            <h1 class="bloco d12 nome-gigante">
+                <span class="nome-juno" data-prof="0.14">Juno</span>
+                <span class="nome-frias italico" data-prof="-0.08">Frias.</span>
+            </h1>
+        </div>
+    </header>
+
+<main class="pagina">
+
+    <!-- frase de impacto: "descomplico" começa com as letras desarrumadas e arruma-se no scroll;
+         o rato (ou o dedo) desarruma as letras e elas voltam ao sítio. Fundo: padrão do logótipo. -->
+    <section class="secao fundo-azul impacto" aria-label="O que faço">
+        <div class="linha centrar">
+            <div class="bloco d10 t8 aparece-scroll">
+                <p class="frase-impacto"><span class="mexe">Basicamente,</span> <span class="italico mexe descomplica">descomplico.</span></p>
+                <p class="texto-corrido impacto-texto">Pego em ideias confusas e devolvo-as em marcas, cartazes e páginas que se percebem à primeira.</p>            </div>
+        </div>
+    </section>
+
+    <!-- sobre -->
+    <section class="secao fundo-verde">
+        <div class="linha alinha-centro">
+            <div class="bloco d2 t8 aparece-scroll">
+                <h2 class="etiqueta">Sobre</h2>
+            </div>
+            <div class="bloco d5 t5 aparece-scroll">
+                <p class="frase-destaque">Sou o Juno (ou mar), designer de comunicação entre o print, o digital e a tipografia.</p>
+                <p class="texto-corrido">Estudo Design de Comunicação na Universidade Politécnica de Portalegre. Sou prático por natureza, mas movido pela curiosidade: cruzo identidade visual, design editorial e web para criar soluções claras que façam sentido para quem as vê.</p>
+                <div class="botao"><a href="info.html">Saber mais <span class="seta">→</span></a></div>
+            </div>
+            <figure class="bloco d5 t3 retrato primeiro-telemovel aparece-scroll" data-prof="0.08">
+                <img src="imagens/retrato.jpg" alt="Retrato a preto e branco e com grão de Juno Frias, com cabelo comprido encaracolado e óculos, em frente a uma parede clara.">
+            </figure>
+        </div>
+    </section>
+
+    <!-- projetos -->
+    <section class="secao fundo-creme projetos" id="projetos">
+        <div class="linha">
+            <div class="bloco d2 t8 aparece-scroll">
+                <h2 class="etiqueta">Projetos</h2>
+            </div>
+            <ul class="bloco d6 t5 lista-categorias aparece-scroll">
+                <li><a href="work.html#branding"><span>Branding</span><span class="numero-projetos"><span>03</span><span>→</span></span></a></li>
+                <li><a href="work.html#design-editorial"><span>Design Editorial</span><span class="numero-projetos"><span>09</span><span>→</span></span></a></li>
+                <li><a href="work.html#redes-sociais"><span>Redes Sociais</span><span class="numero-projetos"><span>02</span><span>→</span></span></a></li>
+                <li><a href="work.html#outros"><span>Outros</span><span class="numero-projetos"><span>07</span><span>→</span></span></a></li>
+            </ul>
+            <div class="bloco d4 t3 imagens-categorias aparece-scroll" aria-hidden="true" data-prof="-0.07">
+                <img src="imagens/categoria-branding.jpg" alt="">
+                <img src="imagens/categoria-design-editorial.jpg" alt="">
+                <img src="imagens/categoria-redes-sociais.jpg" alt="">
+                <img src="imagens/categoria-outros.jpg" alt="">
+            </div>
+        </div>
+    </section>
+
+    <!-- galeria marquee -->
+    <section class="secao secao-sem-margens fundo-preto">
+        <div class="galeria-faixa faixa-cima">
+            <div class="faixa-movimento">
+                <ul class="faixa-cartazes">
+                        <li class="faixa-item"><a href="work.html#cartaz-maat"><figure class="cartao-projeto"><div class="moldura-imagem"><img src="imagens/cartaz-maat.jpg" alt="Cartaz do MAAT com linhas cor-de-rosa que desenham as curvas do edifício sobre uma fotografia da cobertura."></div><figcaption>Cartaz MAAT</figcaption></figure></a></li>
+                        <li class="faixa-item"><a href="work.html#kaldi"><figure class="cartao-projeto"><div class="moldura-imagem"><img src="imagens/kaldi.jpg" alt="Versões da marca Kaldi sobre fundo creme e, por baixo, a embalagem vermelha de café com o logótipo."></div><figcaption>Kaldi</figcaption></figure></a></li>
+                        <li class="faixa-item"><a href="work.html#cartaz-bad-bunny"><figure class="cartao-projeto"><div class="moldura-imagem"><img src="imagens/cartaz-bad-bunny.jpg" alt="Cartaz do Bad Bunny com duas figuras sentadas em cadeiras de plástico brancas sobre um chão feito das palavras Puerto Rico."></div><figcaption>Bad Bunny</figcaption></figure></a></li>
+                        <li class="faixa-item"><a href="work.html#infografia"><figure class="cartao-projeto"><div class="moldura-imagem"><img src="imagens/infografia.jpg" alt="Infografia circular dos Encontros de Tipografia, com argolas coloridas e fichas escritas à mão à volta."></div><figcaption>Infografia</figcaption></figure></a></li>
+                        <li class="faixa-item"><a href="work.html#revista-gazatronomia"><figure class="cartao-projeto"><div class="moldura-imagem"><img src="imagens/revista-gazatronomia.jpg" alt="Capa vermelha da revista Gazatronomia com uma ilustração de folhas e, à frente, a revista aberta numa receita."></div><figcaption>Gazatronomia</figcaption></figure></a></li>
+                        <li class="faixa-item"><a href="work.html#cartaz-paula-scher"><figure class="cartao-projeto"><div class="moldura-imagem"><img src="imagens/cartaz-paula-scher.jpg" alt="Mupi numa paragem de autocarro com o cartaz Abstract sobre Paula Scher, com letras sobrepostas em azul e amarelo."></div><figcaption>Paula Scher</figcaption></figure></a></li>
+                        <li class="faixa-item"><a href="work.html#projeto-dc"><figure class="cartao-projeto"><div class="moldura-imagem"><img src="imagens/projeto-dc.jpg" alt="Cartaz de rua d'A Oficina numa carrinha e um par de meias e, por baixo, um saco de pano com o padrão da marca."></div><figcaption>Projeto DC</figcaption></figure></a></li>
+                        <li class="faixa-item"><a href="work.html#cartaz-henrique-cayatte"><figure class="cartao-projeto"><div class="moldura-imagem"><img src="imagens/cartaz-henrique-cayatte.jpg" alt="Cartaz sobre Henrique Cayatte com a pergunta O que é ser um designer? a vermelho e o retrato do designer em meio-tom."></div><figcaption>Henrique Cayatte</figcaption></figure></a></li>
+                </ul>
+                <ul class="faixa-cartazes" aria-hidden="true">
+                        <li class="faixa-item"><a href="work.html#cartaz-maat" tabindex="-1"><figure class="cartao-projeto"><div class="moldura-imagem"><img src="imagens/cartaz-maat.jpg" alt=""></div><figcaption>Cartaz MAAT</figcaption></figure></a></li>
+                        <li class="faixa-item"><a href="work.html#kaldi" tabindex="-1"><figure class="cartao-projeto"><div class="moldura-imagem"><img src="imagens/kaldi.jpg" alt=""></div><figcaption>Kaldi</figcaption></figure></a></li>
+                        <li class="faixa-item"><a href="work.html#cartaz-bad-bunny" tabindex="-1"><figure class="cartao-projeto"><div class="moldura-imagem"><img src="imagens/cartaz-bad-bunny.jpg" alt=""></div><figcaption>Bad Bunny</figcaption></figure></a></li>
+                        <li class="faixa-item"><a href="work.html#infografia" tabindex="-1"><figure class="cartao-projeto"><div class="moldura-imagem"><img src="imagens/infografia.jpg" alt=""></div><figcaption>Infografia</figcaption></figure></a></li>
+                        <li class="faixa-item"><a href="work.html#revista-gazatronomia" tabindex="-1"><figure class="cartao-projeto"><div class="moldura-imagem"><img src="imagens/revista-gazatronomia.jpg" alt=""></div><figcaption>Gazatronomia</figcaption></figure></a></li>
+                        <li class="faixa-item"><a href="work.html#cartaz-paula-scher" tabindex="-1"><figure class="cartao-projeto"><div class="moldura-imagem"><img src="imagens/cartaz-paula-scher.jpg" alt=""></div><figcaption>Paula Scher</figcaption></figure></a></li>
+                        <li class="faixa-item"><a href="work.html#projeto-dc" tabindex="-1"><figure class="cartao-projeto"><div class="moldura-imagem"><img src="imagens/projeto-dc.jpg" alt=""></div><figcaption>Projeto DC</figcaption></figure></a></li>
+                        <li class="faixa-item"><a href="work.html#cartaz-henrique-cayatte" tabindex="-1"><figure class="cartao-projeto"><div class="moldura-imagem"><img src="imagens/cartaz-henrique-cayatte.jpg" alt=""></div><figcaption>Henrique Cayatte</figcaption></figure></a></li>
+                </ul>
+            </div>
+        </div>
+
+        <div class="linha com-margem centrar">
+            <h2 class="bloco d12 frase-galeria aparece-scroll" data-prof="0.06">Imagens primeiro. <span class="italico">As palavras vêm depois.</span></h2>
+        </div>
+
+        <div class="galeria-faixa faixa-baixo">
+            <div class="faixa-movimento">
+                <ul class="faixa-cartazes">
+                        <li class="faixa-item"><a href="work.html#casamento-rute-sergio"><figure class="cartao-projeto"><div class="moldura-imagem"><img src="imagens/casamento-rute-sergio.jpg" alt="Save the date com a palavra Alegrete à volta e convite com os nomes Rute e Sérgio, em tons creme sobre fundo verde-azeitona."></div><figcaption>Rute &amp; Sérgio</figcaption></figure></a></li>
+                        <li class="faixa-item"><a href="work.html#cartaz-lentes-do-mundo"><figure class="cartao-projeto"><div class="moldura-imagem"><img src="imagens/cartaz-lentes-do-mundo.jpg" alt="Cartaz da exposição Lentes do Mundo colado numa parede, com o título a azul e a fotografia de um olho."></div><figcaption>Lentes do Mundo</figcaption></figure></a></li>
+                        <li class="faixa-item"><a href="work.html#redes-ouve-o-meu-gesto"><figure class="cartao-projeto"><div class="moldura-imagem"><img src="imagens/redes-ouve-o-meu-gesto.jpg" alt="Três publicações de Instagram de Ouve o meu gesto em fundo amarelo, com a personagem que junta uma mão e uma orelha."></div><figcaption>Ouve o meu gesto</figcaption></figure></a></li>
+                        <li class="faixa-item"><a href="work.html#cartaz-bloco-de-esquerda"><figure class="cartao-projeto"><div class="moldura-imagem"><img src="imagens/cartaz-bloco-de-esquerda.jpg" alt="Três cartazes do ciclo Inquietação, com retratos a preto e branco dentro de círculos, sobre fundo branco e vermelho."></div><figcaption>Bloco de Esquerda</figcaption></figure></a></li>
+                        <li class="faixa-item"><a href="work.html#vinis"><figure class="cartao-projeto"><div class="moldura-imagem"><img src="imagens/vinis.jpg" alt="Capa vermelha do vinil dos Ornatos Violeta com o disco a sair e, por baixo, a edição de Só de Jorge Palma aberta, com o mar."></div><figcaption>Vinis</figcaption></figure></a></li>
+                        <li class="faixa-item"><a href="work.html#cartaz-alteracoes-climaticas"><figure class="cartao-projeto"><div class="moldura-imagem"><img src="imagens/cartaz-alteracoes-climaticas.jpg" alt="Cartaz da conferência sobre alterações climáticas numa estação, com a baleia em ponto cruz sobre fundo roxo."></div><figcaption>Alterações Climáticas</figcaption></figure></a></li>
+                        <li class="faixa-item"><a href="work.html#revista-colecao-mil-folhas"><figure class="cartao-projeto"><div class="moldura-imagem"><img src="imagens/revista-colecao-mil-folhas.jpg" alt="Três fotografias da Coleção Mil Folhas: a capa amarela de A Metamorfose sobre bombazina azul, as capas noutras cores e uma pilha de livros."></div><figcaption>Mil Folhas</figcaption></figure></a></li>
+                        <li class="faixa-item"><a href="work.html#website"><figure class="cartao-projeto"><div class="moldura-imagem"><img src="imagens/website.jpg" alt="Três janelas de browser com o primeiro portfólio em Readymag e os websites da Gazatronomia e da Kaldi."></div><figcaption>Website</figcaption></figure></a></li>
+                </ul>
+                <ul class="faixa-cartazes" aria-hidden="true">
+                        <li class="faixa-item"><a href="work.html#casamento-rute-sergio" tabindex="-1"><figure class="cartao-projeto"><div class="moldura-imagem"><img src="imagens/casamento-rute-sergio.jpg" alt=""></div><figcaption>Rute &amp; Sérgio</figcaption></figure></a></li>
+                        <li class="faixa-item"><a href="work.html#cartaz-lentes-do-mundo" tabindex="-1"><figure class="cartao-projeto"><div class="moldura-imagem"><img src="imagens/cartaz-lentes-do-mundo.jpg" alt=""></div><figcaption>Lentes do Mundo</figcaption></figure></a></li>
+                        <li class="faixa-item"><a href="work.html#redes-ouve-o-meu-gesto" tabindex="-1"><figure class="cartao-projeto"><div class="moldura-imagem"><img src="imagens/redes-ouve-o-meu-gesto.jpg" alt=""></div><figcaption>Ouve o meu gesto</figcaption></figure></a></li>
+                        <li class="faixa-item"><a href="work.html#cartaz-bloco-de-esquerda" tabindex="-1"><figure class="cartao-projeto"><div class="moldura-imagem"><img src="imagens/cartaz-bloco-de-esquerda.jpg" alt=""></div><figcaption>Bloco de Esquerda</figcaption></figure></a></li>
+                        <li class="faixa-item"><a href="work.html#vinis" tabindex="-1"><figure class="cartao-projeto"><div class="moldura-imagem"><img src="imagens/vinis.jpg" alt=""></div><figcaption>Vinis</figcaption></figure></a></li>
+                        <li class="faixa-item"><a href="work.html#cartaz-alteracoes-climaticas" tabindex="-1"><figure class="cartao-projeto"><div class="moldura-imagem"><img src="imagens/cartaz-alteracoes-climaticas.jpg" alt=""></div><figcaption>Alterações Climáticas</figcaption></figure></a></li>
+                        <li class="faixa-item"><a href="work.html#revista-colecao-mil-folhas" tabindex="-1"><figure class="cartao-projeto"><div class="moldura-imagem"><img src="imagens/revista-colecao-mil-folhas.jpg" alt=""></div><figcaption>Mil Folhas</figcaption></figure></a></li>
+                        <li class="faixa-item"><a href="work.html#website" tabindex="-1"><figure class="cartao-projeto"><div class="moldura-imagem"><img src="imagens/website.jpg" alt=""></div><figcaption>Website</figcaption></figure></a></li>
+                </ul>
+            </div>
+        </div>
+    </section>
+
+    <!-- skills -->
+    <section class="secao fundo-azul">
+        <div class="linha">
+            <div class="bloco d5 t8 aparece-scroll">
+                <p class="frase-skills">Procuro projetos com ideias fortes, formas ousadas e boa tipografia.</p>
+                <div class="botao"><a href="info.html#contactos">Vamos falar <span class="seta">→</span></a></div>
+            </div>
+            <div class="bloco d7 t8 skills aparece-scroll">
+                <details>
+                    <summary><span>Design</span> <span class="icone-mais">+</span></summary>
+                    <ul>
+                        <li>Identidade visual</li>
+                        <li>Design editorial</li>
+                        <li>Cartaz</li>
+                        <li>Tipografia</li>
+                    </ul>
+                </details>
+                <details>
+                    <summary><span>Software</span> <span class="icone-mais">+</span></summary>
+                    <ul>
+                        <li>Illustrator</li>
+                        <li>Photoshop</li>
+                        <li>InDesign</li>
+                        <li>Figma</li>
+                    </ul>
+                </details>
+                <details>
+                    <summary><span>Digital e motion</span> <span class="icone-mais">+</span></summary>
+                    <ul>
+                        <li>Web design</li>
+                        <li>HTML e CSS</li>
+                        <li>Redes sociais</li>
+                        <li>Motion básico</li>
+                    </ul>
+                </details>
+                <details>
+                    <summary><span>Competências sociais</span> <span class="icone-mais">+</span></summary>
+                    <ul>
+                        <li>Trabalho em equipa</li>
+                        <li>Comunicação</li>
+                        <li>Organização</li>
+                    </ul>
+                </details>
+            </div>
+        </div>
+    </section>
+
+    <!-- contactos -->
+    <section class="secao fundo-verde">
+        <div class="linha">
+            <h2 class="bloco d12 titulo-secao aparece-scroll">Vamos <span class="italico">falar?</span></h2>
+        </div>
+        <div class="linha">
+            <div class="bloco d6 t8 aparece-scroll">
+                <p class="frase-destaque">Tens um projeto, uma ideia ou só queres dizer olá?</p>
+            </div>
+            <div class="bloco d6 t8 aparece-scroll">
+                <ul class="links-contacto">
+                    <li><a href="mailto:marfrias@outlook.pt">marfrias@outlook.pt</a></li>
+                    <li><a href="https://www.instagram.com/marfrias_/" target="_blank" rel="noopener">Instagram ↗</a></li>
+                    <li><a href="https://www.behance.net/junofrias/appreciated" target="_blank" rel="noopener">Behance ↗</a></li>
+                    <li><a href="https://www.linkedin.com/in/juno-frias-1890822a8/" target="_blank" rel="noopener">LinkedIn ↗</a></li>
+                </ul>
+                <div class="botao"><a href="info.html#contactos">Contactos <span class="seta">→</span></a></div>
+            </div>
+        </div>
+    </section>
+
+</main>
+
+    <!-- rodapé -->
+    <footer class="secao secao-curta fundo-preto">
+        <div class="linha">
+            <div class="bloco d4 t4 bloco-rodape">
+                <a href="mailto:marfrias@outlook.pt">marfrias@outlook.pt</a>
+                <span>© 2026 Juno Frias</span>
+            </div>
+            <div class="bloco d4 t4 bloco-rodape">
+                <ul class="menu">
+                    <li><a href="https://www.instagram.com/marfrias_/" target="_blank" rel="noopener">Instagram</a></li>
+                    <li><a href="https://www.behance.net/junofrias/appreciated" target="_blank" rel="noopener">Behance</a></li>
+                    <li><a href="https://www.linkedin.com/in/juno-frias-1890822a8/" target="_blank" rel="noopener">LinkedIn</a></li>
+                </ul>
+            </div>
+            <nav class="bloco d4 t8 bloco-rodape" aria-label="Menu do rodapé">
+                <ul class="menu">
+                    <li><a href="index.html" class="pagina-atual" aria-current="page">Home</a></li>
+                    <li><a href="work.html">Work</a></li>
+                    <li><a href="info.html">Info</a></li>
+                    <li><a href="info.html#contactos">Contactos</a></li>
+                </ul>
+            </nav>
+        </div>
+        <div class="linha">
+            <p class="bloco d12 nome-rodape" aria-hidden="true">
+                <span>JUNO</span>
+                <span class="italico">FRIAS.</span>
+            </p>
+        </div>
+    </footer>
+
+<script src="js/script.js"></script>
+</body>
+</html>

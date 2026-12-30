@@ -1,0 +1,236 @@
+<!DOCTYPE html>
+<html lang="pt-PT">
+<head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <title>Work · Juno Frias</title>
+    <meta name="description" content="Projetos de Juno Frias: branding, design editorial, redes sociais e outros.">
+
+    <!-- fonte google (syne) -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Syne:wght@600;800&display=swap" rel="stylesheet">
+
+    <!-- css -->
+    <link rel="stylesheet" href="estilo.css">
+    <link rel="icon" type="image/svg+xml" href="imagens/favicon.svg">
+</head>
+<body>
+
+    <!-- cabeçalho: logótipo + menu numa linha, título gigante + voltar na outra -->
+    <header class="secao secao-curta topo-pagina fundo-creme">
+        <div class="linha cabecalho-pagina">
+            <div class="bloco d2 t2 logo aparece-abrir atraso-1">
+                <a href="index.html" aria-label="Voltar à homepage"><img src="imagens/logo.svg" alt="Logótipo de Juno Frias"></a>
+            </div>
+            <nav class="bloco d4 t3 bloco-menu aparece-abrir atraso-1" aria-label="Menu principal">
+                <!-- menu de telemóvel só com CSS: a checkbox guarda se está aberto (:checked) -->
+                <input type="checkbox" id="abrir-menu" class="menu-check">
+                <label for="abrir-menu" class="menu-botao"><span>Menu</span><span class="menu-icone" aria-hidden="true"><span></span><span></span><span></span></span></label>
+                <ul class="menu">
+                    <li><a href="index.html">Home</a></li>
+                    <li><a href="work.html" class="pagina-atual" aria-current="page">Work</a></li>
+                    <li><a href="info.html">Info</a></li>
+                    <li><a href="info.html#contactos">Contactos</a></li>
+                </ul>
+            </nav>
+        </div>
+
+        <div class="linha linha-titulo">
+            <h1 class="bloco titulo-pagina aparece-abrir atraso-2">Work</h1>
+            <div class="bloco bloco-voltar aparece-abrir atraso-2">
+                <div class="botao"><a href="index.html">← Voltar à homepage</a></div>
+            </div>
+        </div>
+    </header>
+
+<main class="pagina">
+
+    <section class="secao secao-curta sem-espaco-topo fundo-creme" aria-label="Projetos">
+        <!-- filtros -->
+        <div class="linha">
+            <div class="bloco d12 aparece-abrir atraso-3">
+                <div class="filtros" role="group" aria-label="Filtrar por categoria">
+                    <button type="button" class="filtro ativo" data-filtro="branding">Branding</button>
+                    <button type="button" class="filtro" data-filtro="design-editorial">Design Editorial</button>
+                    <button type="button" class="filtro" data-filtro="redes-sociais">Redes Sociais</button>
+                    <button type="button" class="filtro" data-filtro="outros">Outros</button>
+                </div>
+            </div>
+        </div>
+
+        <!-- lista | imagem | detalhe -->
+        <div class="linha alinha-esticar">
+            <ul class="bloco d4 t8 lista-projetos aparece-abrir atraso-4" id="lista">
+
+                <!-- branding -->
+                <li data-cat="branding"><button type="button" class="botao-projeto ativo"
+                    data-img="imagens/projeto-dc.jpg" data-alt="Cartaz de rua d'A Oficina numa carrinha e um par de meias e, por baixo, um saco de pano com o padrão da marca."
+                    data-titulo="Projeto DC" data-cat-nome="Branding"
+                    data-desc="O desenvolvimento da marca para A Oficina (iniciado como investigação teórica em Metodologias do Projeto e concretizado na vertente prática em Projeto de Comunicação) teve como objetivo criar a identidade visual de um creative hub e Terceiro Lugar na ESTGD, focado no processo empírico, na partilha e na experimentação artística livre. O símbolo gráfico nasceu a partir do desenho geométrico e da síntese da letra a da fonte Tarita, emoldurada por um quadrado arredondado que transmite consistência, equilíbrio e suporte institucional. O logótipo textual foi estruturado com a fonte BL Blink para garantir uma forte legibilidade e presença, articulando-se com a Flaemische Kanzleischrift nos subtítulos e a Helvetica LT Pro no corpo de texto. No respetivo Manual de Normas Gráficas, defini rigorosamente a área de isolamento com base na unidade proporcional X (altura do logótipo), cataloguei as dimensões mínimas e utilizações indevidas, e apliquei a paleta cromática (#DD4122, #FCF6BF e #0062A6) em suportes alinhados com os ODS 2030, incluindo cartazes em papel reciclado, merchandising produzido sob encomenda e uma maquete tridimensional construída com materiais reaproveitados."
+                    data-tags="Branding,Identidade,Logótipo"><span>Projeto DC</span><span class="seta">→</span></button></li>
+                <li data-cat="branding"><button type="button" class="botao-projeto"
+                    data-img="imagens/kaldi.jpg" data-alt="Versões da marca Kaldi sobre fundo creme e, por baixo, a embalagem vermelha de café com o logótipo."
+                    data-titulo="Kaldi" data-cat-nome="Branding"
+                    data-desc="O projeto Kaldi (desenvolvido em grupo na UC de Design de Identidade Visual) teve como objetivo criar a marca gráfica para uma cafetaria assente nos valores de qualidade, inclusão, singularidade e história. O símbolo nasceu da síntese visual entre os chifres das cabras da lenda de origem do café e a forma orgânica do grão. A nível tipográfico, combinámos o peso expressivo da fonte Blogh Trial no logótipo com a clareza geométrica da Poppins para textos de apoio, aplicadas sobre uma paleta quente de vermelho (#CD2535), creme (#FFE4B7) e castanho profundo (#4B1900). Além de colaborar na construção do Manual de Normas Gráficas (grelhas, áreas de proteção e versões cromáticas), assumi a conceção e implementação integral do website da marca na plataforma Wix, traduzindo o sistema visual para o meio digital.
+                    Ver mais em: https://junomfrias.wixsite.com/kaldi"
+                    data-tags="Branding,Identidade,Embalagem"><span>Kaldi</span><span class="seta">→</span></button></li>
+                <li data-cat="branding"><button type="button" class="botao-projeto"
+                    data-img="imagens/casamento-rute-sergio.jpg" data-alt="Save the date com a palavra Alegrete à volta e convite com os nomes Rute e Sérgio, em tons creme sobre fundo verde-azeitona."
+                    data-titulo="Casamento Rute &amp; Sérgio" data-cat-nome="Branding"
+                    data-desc="O projeto de identidade visual e estacionário para o casamento da Rute & Sérgio teve como objetivo conceber um sistema gráfico íntimo, intemporal e profundamente ligado à história do casal. Desenvolvi um monograma circular entrelaçando as iniciais R e S, pensado especificamente para ser aplicado em sinetes de lacre em cera, autocolantes e peças gráficas da celebração. Nas peças editoriais (Save the Date, convites oficiais e convites personalizados para padrinhos), destaquei a ilustração vetorial de traço fino do Castelo de Alegrete, o local simbólico onde o romance se desenrolou e onde decorreu o pedido de casamento, complementada por ramos de oliveira e uma paleta orgânica de verde-azeitona, rosa antigo e creme. A nível tipográfico, criei um diálogo entre a elegância caligráfica das capitulares e textos cursivos, o rigor clássico das serifas nos nomes principais e a leveza de uma fonte sem serifa para as informações práticas, garantindo coesão e legibilidade em todos os suportes."
+                    data-tags="Branding,Papelaria,Ilustração"><span>Casamento Rute &amp; Sérgio</span><span class="seta">→</span></button></li>
+
+                <!-- design editorial - posters -->
+                <li data-cat="design-editorial"><button type="button" class="botao-projeto"
+                    data-img="imagens/cartaz-maat.jpg" data-alt="Cartaz do MAAT com linhas cor-de-rosa que desenham as curvas do edifício sobre uma fotografia da cobertura."
+                    data-titulo="Cartaz MAAT" data-cat-nome="Design Editorial · Posters"
+                    data-desc="O cartaz do MAAT tinha como objetivo evidenciar as linhas, curvas e formas do edifício, acrescentando-lhe valor visual. Usei o padrão da cobertura ondulada e texturizada para integrar os elementos arquitetónicos na composição gráfica e, depois, evidenciei as curvas estruturais para criar movimento e profundidade. O objetivo era aplicar a tipografia em grande formato para criar um forte impacto urbano que dialogasse diretamente com o espaço do museu."
+                    data-tags="Cartaz,Print,Tipografia"><span>Cartaz MAAT</span><span class="seta">→</span></button></li>
+                <li data-cat="design-editorial"><button type="button" class="botao-projeto"
+                    data-img="imagens/cartaz-bad-bunny.jpg" data-alt="Cartaz do Bad Bunny com duas figuras sentadas em cadeiras de plástico brancas sobre um chão feito das palavras Puerto Rico."
+                    data-titulo="Cartaz Bad Bunny" data-cat-nome="Design Editorial · Posters"
+                    data-desc="O cartaz do Bad Bunny teve como objetivo promover o curta-metragem do artista e abordar as mensagens sociais de Porto Rico, destacando os desafios da gentrificação e da resistência cultural. Usei elementos do quotidiano e ecológicos, como as cadeiras de plástico brancas e o sapo concho em perigo de extinção, para servir de metáfora à simplicidade comunitária e à fragilidade do ecossistema local. Construído inteiramente em vetor com o auxílio das ferramentas Caneta, Curvatura e Construtor de Formas , recorri à Grade de Perspetiva e à ferramenta Tipo de Área para moldar repetidamente as palavras Puerto Rico no plano de fundo, simulando a textura do chão. A nível tipográfico, fiz contrastar a força geométrica da fonte Phonk Regular DEMO com o tom melancólico da Kunstler Script, alcançando uma composição visual coesa e  impactante."
+                    data-tags="Cartaz,Print,Tipografia"><span>Cartaz Bad Bunny</span><span class="seta">→</span></button></li>
+                <li data-cat="design-editorial"><button type="button" class="botao-projeto"
+                    data-img="imagens/cartaz-bloco-de-esquerda.jpg" data-alt="Três cartazes do ciclo Inquietação, com retratos a preto e branco dentro de círculos, sobre fundo branco e vermelho."
+                    data-titulo="Cartaz Bloco de Esquerda" data-cat-nome="Design Editorial · Posters"
+                    data-desc="O projeto para o ciclo de eventos cujo nome é Inquietação teve como objetivo conceber um sistema modular de cartazes para sessões abertas e eventos culturais em Braga e Barcelos. A composição assenta numa estrutura geométrica forte, onde um círculo central emoldura retratos tratados com efeito de meio-tom (halftone), garantindo uma leitura imediata e uma estética editorial contemporânea. Para a edição de Braga, desenvolvi um díptico de cartazes que se complementam através da inversão cromática, utilizando fundo branco com círculo vermelho para a sessão principal e fundo vermelho com círculo preto para o evento noturno, linguagem essa que serviu de matriz para a adaptação posterior em Barcelos. A nível tipográfico, privilegiei fontes sem serifa de alto peso e contraste de escala para hierarquizar claramente os títulos, datas e informações de programa."
+                    data-tags="Cartaz,Print,Comunicação"><span>Cartaz Bloco de Esquerda</span><span class="seta">→</span></button></li>
+                <li data-cat="design-editorial"><button type="button" class="botao-projeto"
+                    data-img="imagens/cartaz-paula-scher.jpg" data-alt="Mupi numa paragem de autocarro com o cartaz Abstract sobre Paula Scher, com letras sobrepostas em azul e amarelo."
+                    data-titulo="Cartaz Paula Scher" data-cat-nome="Design Editorial · Posters"
+                    data-desc="O mupi da Paula Scher teve como objetivo transmitir a essência expressiva e a hierarquia tipográfica deliberadamente caótica da designer. Inspirado no logótipo do Public Theater , explorei linhas com alto contraste e vários estilos da fonte Roboto para criar dinamismo. A paleta de cores focou-se no azul e amarelo vibrantes , sobrepondo caracteres e formas para divulgar uma exposição hipotética da artista no Museu Serralves."
+                    data-tags="Cartaz,Print,Tipografia"><span>Cartaz Paula Scher</span><span class="seta">→</span></button></li>
+                <li data-cat="design-editorial"><button type="button" class="botao-projeto"
+                    data-img="imagens/cartaz-henrique-cayatte.jpg" data-alt="Cartaz sobre Henrique Cayatte com a pergunta O que é ser um designer? a vermelho e o retrato do designer em meio-tom."
+                    data-titulo="Cartaz Henrique Cayatte" data-cat-nome="Design Editorial · Posters"
+                    data-desc="O cartaz do Henrique Cayatte teve como objetivo explorar o alinhamento à esquerda característico do designer e debater a questão central O que é ser um designer?. Com base no design da Revista Egoísta , utilizei a fonte sem serifa Poppins em itálico para os títulos e apliquei uma textura de renda em fundo vermelho e branco. Adicionei uma linha no canto inferior direito para fazer alusão direta ao portfólio e linguagem visual do autor."
+                    data-tags="Cartaz,Print,Ilustração"><span>Cartaz Henrique Cayatte</span><span class="seta">→</span></button></li>
+                <li data-cat="design-editorial"><button type="button" class="botao-projeto"
+                    data-img="imagens/cartaz-lentes-do-mundo.jpg" data-alt="Cartaz da exposição Lentes do Mundo colado numa parede, com o título a azul e a fotografia de um olho."
+                    data-titulo="Cartaz Lentes do Mundo" data-cat-nome="Design Editorial · Posters"
+                    data-desc="O cartaz Lentes do Mundo foi elaborado para uma exposição fotográfica com o objetivo de refletir a perspetiva única de cada indivíduo através dos seus próprios olhos. O desenvolvimento focou-se no trabalho de forte contraste e numa hierarquia visual marcada para guiar o olhar do espetador entre a expressividade das imagens e as informações textuais do evento. Para garantir a coerência institucional e a ligação com a comunidade académica, utilizei na composição a paleta de cores oficial do Politécnico."
+                    data-tags="Cartaz,Print,Fotografia"><span>Cartaz Lentes do Mundo</span><span class="seta">→</span></button></li>
+                <li data-cat="design-editorial"><button type="button" class="botao-projeto"
+                    data-img="imagens/cartaz-alteracoes-climaticas.jpg" data-alt="Cartaz da conferência sobre alterações climáticas numa estação, com a baleia em ponto cruz sobre fundo roxo."
+                    data-titulo="Cartaz Alterações Climáticas" data-cat-nome="Design Editorial · Posters"
+                    data-desc="O cartaz de Alterações Climáticas teve como objetivo alertar para a poluição ambiental através de um impacto visual assente na modularidade. Após um processo de formstorming sobre o lixo nos oceanos , usei a técnica de ponto cruz inspirada num exercício geométrico de Kristen Bennett para criar a figura de uma baleia, onde cada ponto é representado por um saco plástico. A tipografia fragmentada da palavra POLUIÇÃO foi dispersa pelo cartaz para mimetizar o alimento que o animal ingere , enquanto a expressão FOR SALE foi destacada para criticar o comércio dos recursos naturais. A nível cromático, utilizei uma tríade baseada no azul-escuro para os ecossistemas, o vermelho para simbolizar perigo e urgência, e o amarelo para destacar as informações essenciais do evento."
+                    data-tags="Cartaz,Print,Infografia"><span>Cartaz Alterações Climáticas</span><span class="seta">→</span></button></li>
+
+                <!-- design editorial - revistas -->
+                <li data-cat="design-editorial"><button type="button" class="botao-projeto"
+                    data-img="imagens/revista-gazatronomia.jpg" data-alt="Capa vermelha da revista Gazatronomia com uma ilustração de folhas e, à frente, a revista aberta numa receita."
+                    data-titulo="Revista Gazatronomia" data-cat-nome="Design Editorial · Revistas"
+                    data-desc="A revista Gazatronomia teve como objetivo divulgar e explorar a culinária tradicional de Gaza através de uma abordagem estritamente gráfica e autoral. Em vez de recorrer a fotografias tradicionais de culinária, optei por desenvolver ilustrações vetoriais com cores vibrantes para ditar o ritmo visual minimalista da publicação. Na paginação das receitas, concebi um layout modular e simétrico de duas páginas por prato : a primeira organiza os ingredientes e o modo de confeção em duas colunas alinhadas à base , enquanto a segunda exibe o tempo de duração ao centro , duas ilustrações em escalas contrastantes e uma coluna lateral de dicas práticas. A nível tipográfico, utilizei a neutralidade da fonte Roboto para o texto corrido e a expressividade das fontes Blogh e Hagrid para os títulos e índices."
+                    data-tags="Revista,Print,Paginação"><span>Revista Gazatronomia</span><span class="seta">→</span></button></li>
+                <li data-cat="design-editorial"><button type="button" class="botao-projeto"
+                    data-img="imagens/revista-colecao-mil-folhas.jpg" data-alt="Três fotografias da Coleção Mil Folhas: a capa amarela de A Metamorfose sobre bombazina azul, as capas noutras cores e uma pilha de livros."
+                    data-titulo="Coleção Mil Folhas" data-cat-nome="Design Editorial · Revistas"
+                    data-desc="Este projeto consistiu no redesign conceptual da capa e do miolo do livro A Metamorfose de Franz Kafka para a Coleção Mil Folhas do jornal Público. O objetivo principal foi substituir a estética clássica e rígida por um modernismo intemporal e minimalista. Para a capa, o nome da coleção ganhou um forte protagonismo ao ser composto em caixa alta com a fonte Moon Get! Heavy, surgindo disperso pela superfície para quebrar as regras formais e despertar o interesse visual do leitor. No miolo, estabeleci uma área de texto quadrada e simétrica , deliberadamente aproximada da margem interior da página , recorrendo ao tipo de letra Verdana (8 pt com entrelinhamento de 12 pt) para assegurar uma paginação sofisticada, inclusiva e de leitura fluida."
+                    data-tags="Revista,Print,Paginação"><span>Coleção Mil Folhas</span><span class="seta">→</span></button></li>
+
+                <!-- redes sociais -->
+                <li data-cat="redes-sociais"><button type="button" class="botao-projeto"
+                    data-img="imagens/redes-projeto-dc.jpg" data-alt="Três publicações de Instagram d'A Oficina, para a masterclasse, o Networks &amp; Drinks e o debate aberto."
+                    data-titulo="Projeto DC" data-cat-nome="Redes Sociais"
+                    data-desc="A estratégia de redes sociais para A Oficina (desenvolvida na fase prática da UC de Projeto de Comunicação, dando continuidade à investigação iniciada em Metodologias do Projeto) teve como objetivo construir uma comunidade académica participativa e combater o isolamento social pós-pandémico na ESTGD. Estruturei um plano editorial de seis meses para o Instagram assente em três formatos complementares: publicações modulares para divulgar masterclasses, debates e workshops; stories interativos focados nos bastidores, na exploração do erro e em sondagens; e reels dinâmicos para captar o ambiente informal do espaço. A nível visual e tipográfico, apliquei o sistema gráfico da marca combinando o peso expressivo da fonte BL Blink com o contraste clássico da Flaemische Kanzleischrift e a clareza da Helvetica LT Pro, sobre a paleta vibrante de vermelho-laranja (#DD4122), creme (#FCF6BF) e azul (#0062A6), mantendo um tom de voz próximo, colaborativo e não institucional."
+                    data-tags="Redes sociais,Digital,Carrossel"><span>Projeto DC</span><span class="seta">→</span></button></li>
+                <li data-cat="redes-sociais"><button type="button" class="botao-projeto"
+                    data-img="imagens/redes-ouve-o-meu-gesto.jpg" data-alt="Três publicações de Instagram de Ouve o meu gesto em fundo amarelo, com a personagem que junta uma mão e uma orelha."
+                    data-titulo="Ouve o meu gesto" data-cat-nome="Redes Sociais"
+                    data-desc="O projeto Ouve o meu gesto teve como objetivo criar a identidade visual e os conteúdos de lançamento para uma página de Instagram dedicada à Língua Gestual Portuguesa (LGP) e à sensibilização da comunidade ouvinte. Partindo da personagem ilustrada que desenvolvi originalmente para um workshop em Braga, uma síntese visual entre uma mão em movimento e uma orelha, adaptei essa linguagem orgânica e bem-humorada ao formato digital através de três publicações iniciais de apresentação. A nível visual e cromático, mantive a consistência através de uma paleta vibrante de amarelo pastel, vermelho-coral, azul lavanda e preto. Na tipografia, fiz contrastar o peso expressivo de fontes display arredondadas nos títulos principais com a delicadeza de uma fonte caligráfica em palavras-chave, garantindo proximidade, clareza e dinamismo no feed."
+                    data-tags="Redes sociais,Digital,Campanha"><span>Ouve o meu gesto</span><span class="seta">→</span></button></li>
+
+                <!-- outros -->
+                <li data-cat="outros"><button type="button" class="botao-projeto"
+                    data-img="imagens/vinis.jpg" data-alt="Capa vermelha do vinil dos Ornatos Violeta com o disco a sair e, por baixo, a edição de Só de Jorge Palma aberta, com o mar."
+                    data-titulo="Vinis" data-cat-nome="Outros"
+                    data-desc="Jorge Palma: O processo focou-se em converter a identidade sonora de ambos os álbuns em narrativas visuais tangíveis. Para o álbum Só, explorei o sentimento de solidão e introspeção através de um cenário à beira-mar, isolando a palavra Só e gerando texturas orgânicas e ondas a partir de caracteres manipulados."
+                    data-tags="Capa,Print,Música"><span>Vinis</span><span class="seta">→</span></button></li>
+                <li data-cat="outros"><button type="button" class="botao-projeto"
+                    data-img="imagens/website.jpg" data-alt="Três janelas de browser com o primeiro portfólio em Readymag e os websites da Gazatronomia e da Kaldi."
+                    data-titulo="Website" data-cat-nome="Outros"
+                    data-desc="O desenvolvimento de projetos web nas plataformas Readymag e Wix teve como objetivo explorar a construção de narrativas visuais interativas e sistemas de navegação digital antes da transição para a programação de raiz. No Readymag, concebi a primeira versão do meu portfólio pessoal, tirando partido da liberdade editorial da tela para experimentar composições assimétricas, contrastes tipográficos e micro-interações visuais na apresentação dos trabalhos académicos iniciais. Já na plataforma Wix, implementei o website oficial da marca gráfica Kaldi, transpondo o sistema de identidade visual, a paleta cromática e a hierarquia tipográfica do manual de normas para uma estrutura funcional, organizada por categorias e adaptada à navegação do utilizador."
+                    data-tags="Web,HTML,CSS"><span>Website</span><span class="seta">→</span></button></li>
+                <li data-cat="outros"><button type="button" class="botao-projeto"
+                    data-img="imagens/flyers.jpg" data-alt="As quatro páginas amarelas do folheto Ser Livre, com o rosto de Nelson Mandela feito de letras na capa."
+                    data-titulo="Flyers" data-cat-nome="Outros"
+                    data-desc="Este projeto consistiu na criação de um folheto desdobrável de quatro páginas baseado no conceito de Liberdade, utilizando um excerto da obra de Nelson Mandela. O desenvolvimento iniciou-se com uma pesquisa sobre tipografia de matriz africana, selecionando a fonte Adinkra Nouveau para títulos e palavras-chave , e a versátil Gill Sans para estruturar o corpo do texto. Como elemento central da capa, reconstruí tridimensionalmente o rosto de Mandela através de letras que funcionam como módulos gráficos. O layout final segue uma grelha rigorosa aplicada sobre um fundo amarelo com um padrão texturizado em verde , utilizando o contraste do vermelho e do castanho para estabelecer uma hierarquia visual clara e remeter diretamente para a identidade cromática da África do Sul."
+                    data-tags="Flyer,Print"><span>Flyers</span><span class="seta">→</span></button></li>
+                <li data-cat="outros"><button type="button" class="botao-projeto"
+                    data-img="imagens/stickers.jpg" data-alt="Cinco autocolantes com a personagem que junta uma mão e uma orelha e frases como Onde a fofoca dá cãibras e Mãos à obra."
+                    data-titulo="Stickers" data-cat-nome="Outros"
+                    data-desc="Esta coleção de autocolantes ilustrados foi desenvolvida para um workshop de iniciação à Língua Gestual Portuguesa (LGP) realizado em Braga, com o objetivo de criar peças colecionáveis que aproximassem os participantes do tema de forma leve e divertida. Concebi uma personagem central de traço orgânico que funde visualmente o gesto da mão com o formato de uma orelha, acompanhada por expressões bem-humoradas como Onde a fofoca dá cãibras e Mãos à obra. Os stickers foram desenhados com recortes personalizados e contornos ondulados em azul lavanda, vermelho-coral, amarelo pastel e preto, utilizando tipografia display arredondada de alto impacto para assegurar uma leitura imediata mesmo em suportes de pequena escala."
+                    data-tags="Stickers,Ilustração"><span>Stickers</span><span class="seta">→</span></button></li>
+                <li data-cat="outros"><button type="button" class="botao-projeto"
+                    data-img="imagens/infografia.jpg" data-alt="Infografia circular dos Encontros de Tipografia, com argolas coloridas e fichas escritas à mão à volta."
+                    data-titulo="Infografia" data-cat-nome="Outros"
+                    data-desc="O projeto de design de informação (desenvolvido em grupo na UC de Design de Informação) teve como objetivo sintetizar os dados históricos das 16 edições dos Encontros de Tipografia numa infografia interativa em formato A2. Concebemos uma estrutura radial dividida em cinco argolas concêntricas, organizando edições, palavras-chave, datas, locais, participantes e atividades, e calibrámos uma paleta de tons claros para assegurar a legibilidade da caligrafia manual a preto. Cruzando o digital e o analógico para simbolizar a evolução da própria tipografia, produzimos a base digitalmente (com a fonte New Spirit Light Condensed Italic nos títulos a vermelho e Light Condensed nos subcabeçalhos a azul) e executámos à mão o círculo central e um sistema de gavetas deslizantes que revelam os keynote speakers sem sobrecarregar a leitura."
+                    data-tags="Infografia,Dados"><span>Infografia</span><span class="seta">→</span></button></li>
+                    <li data-cat="outros"><button type="button" class="botao-projeto"
+                    data-img="imagens/animacao-kaldi.jpg" data-alt="Fotograma da animação Kaldi com a mascote da chávena, de olhos grandes, sobre fundo vermelho."
+                    data-titulo="Animação Kaldi" data-cat-nome="Outros"
+                    data-desc="Peça de motion design desenvolvida no âmbito da UC de Animação para expandir o universo gráfico da marca Kaldi. A narrativa visual articula a identidade da cafetaria, combinando a ilustração vetorial 2D, tipografia animada (Blogh Trial e Poppins) e a paleta oficial da marca, numa sequência dinâmica que começa no produto, passa pela presença digital e culmina na mascote ilustrada da chávena a receber os valores e a cabra da lenda de origem do café."
+                    data-tags="Motion Design"><span>Animação Kaldi</span><span class="seta">→</span></button></li>
+            </ul>
+
+            <figure class="bloco d5 t5 imagem-projeto aparece-abrir atraso-4">
+                <img id="palco-img" src="imagens/projeto-dc.jpg" alt="Cartaz de rua d'A Oficina numa carrinha e um par de meias e, por baixo, um saco de pano com o padrão da marca.">
+            </figure>
+
+            <div class="bloco d3 t3 detalhe-projeto aparece-abrir atraso-4" aria-live="polite">
+                <p class="etiqueta" id="det-cat">Branding</p>
+                <h2 id="det-titulo">Projeto DC</h2>
+                <p class="texto-corrido" id="det-desc">O desenvolvimento da marca para A Oficina (iniciado como investigação teórica em Metodologias do Projeto e concretizado na vertente prática em Projeto de Comunicação) teve como objetivo criar a identidade visual de um creative hub e Terceiro Lugar na ESTGD, focado no processo empírico, na partilha e na experimentação artística livre. O símbolo gráfico nasceu a partir do desenho geométrico e da síntese da letra a da fonte Tarita, emoldurada por um quadrado arredondado que transmite consistência, equilíbrio e suporte institucional. O logótipo textual foi estruturado com a fonte BL Blink para garantir uma forte legibilidade e presença, articulando-se com a Flaemische Kanzleischrift nos subtítulos e a Helvetica LT Pro no corpo de texto. No respetivo Manual de Normas Gráficas, defini rigorosamente a área de isolamento com base na unidade proporcional X (altura do logótipo), cataloguei as dimensões mínimas e utilizações indevidas, e apliquei a paleta cromática (#DD4122, #FCF6BF e #0062A6) em suportes alinhados com os ODS 2030, incluindo cartazes em papel reciclado, merchandising produzido sob encomenda e uma maquete tridimensional construída com materiais reaproveitados.</p>
+                <ul class="tags" id="det-tags">
+                    <li>Branding</li>
+                    <li>Identidade</li>
+                    <li>Logótipo</li>
+                </ul>
+            </div>
+        </div>
+
+        <div class="linha">
+            <div class="bloco d12">
+                <div class="botao"><a href="#" id="proximo">Próximo projeto <span class="seta">→</span></a></div>
+            </div>
+        </div>
+    </section>
+
+</main>
+
+    <!-- rodapé -->
+    <footer class="secao secao-curta fundo-preto">
+        <div class="linha">
+            <div class="bloco d4 t4 bloco-rodape">
+                <a href="mailto:marfrias@outlook.pt">marfrias@outlook.pt</a>
+                <span>© 2026 Juno Frias</span>
+            </div>
+            <div class="bloco d4 t4 bloco-rodape">
+                <ul class="menu">
+                    <li><a href="https://www.instagram.com/marfrias_/" target="_blank" rel="noopener">Instagram</a></li>
+                    <li><a href="https://www.behance.net/junofrias/appreciated" target="_blank" rel="noopener">Behance</a></li>
+                    <li><a href="https://www.linkedin.com/in/juno-frias-1890822a8/" target="_blank" rel="noopener">LinkedIn</a></li>
+                </ul>
+            </div>
+            <nav class="bloco d4 t8 bloco-rodape" aria-label="Menu do rodapé">
+                <ul class="menu">
+                    <li><a href="index.html">Home</a></li>
+                    <li><a href="work.html" class="pagina-atual" aria-current="page">Work</a></li>
+                    <li><a href="info.html">Info</a></li>
+                    <li><a href="info.html#contactos">Contactos</a></li>
+                </ul>
+            </nav>
+        </div>
+        <div class="linha">
+            <p class="bloco d12 nome-rodape" aria-hidden="true">
+                <span>JUNO</span>
+                <span class="italico">FRIAS.</span>
+            </p>
+        </div>
+    </footer>
+
+<script src="js/script.js"></script>
+</body>
+</html>

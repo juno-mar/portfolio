@@ -1,0 +1,177 @@
+<!DOCTYPE html>
+<html lang="pt-PT">
+<head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <title>Info · Juno Frias</title>
+    <meta name="description" content="Sobre Juno Frias, skills e contactos.">
+
+    <!-- fonte google (syne) -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Syne:wght@600;800&display=swap" rel="stylesheet">
+
+    <!-- css -->
+    <link rel="stylesheet" href="estilo.css">
+    <link rel="icon" type="image/svg+xml" href="imagens/favicon.svg">
+</head>
+<body>
+
+    <!-- cabeçalho: logótipo + menu numa linha, título gigante + voltar na outra -->
+    <header class="secao secao-curta topo-pagina fundo-creme">
+        <div class="linha cabecalho-pagina">
+            <div class="bloco d2 t2 logo aparece-abrir atraso-1">
+                <a href="index.html" aria-label="Voltar à homepage"><img src="imagens/logo.svg" alt="Logótipo de Juno Frias"></a>
+            </div>
+            <nav class="bloco d4 t3 bloco-menu aparece-abrir atraso-1" aria-label="Menu principal">
+                <!-- menu de telemóvel só com CSS: a checkbox guarda se está aberto (:checked) -->
+                <input type="checkbox" id="abrir-menu" class="menu-check">
+                <label for="abrir-menu" class="menu-botao"><span>Menu</span><span class="menu-icone" aria-hidden="true"><span></span><span></span><span></span></span></label>
+                <ul class="menu">
+                    <li><a href="index.html">Home</a></li>
+                    <li><a href="work.html">Work</a></li>
+                    <li><a href="info.html" class="pagina-atual" aria-current="page">Info</a></li>
+                    <li><a href="info.html#contactos">Contactos</a></li>
+                </ul>
+            </nav>
+        </div>
+
+        <div class="linha linha-titulo">
+            <h1 class="bloco titulo-pagina aparece-abrir atraso-2">Info</h1>
+            <div class="bloco bloco-voltar aparece-abrir atraso-2">
+                <div class="botao"><a href="index.html">← Voltar à homepage</a></div>
+            </div>
+        </div>
+    </header>
+
+<main class="pagina">
+
+    <!-- quem sou -->
+    <section class="secao secao-curta sem-espaco-topo fundo-creme">
+        <div class="linha">
+            <figure class="bloco d4 t3 retrato primeiro-telemovel aparece-abrir atraso-3" data-prof="0.08">
+                <img src="imagens/retrato.jpg" alt="Retrato a preto e branco e com grão de Juno Frias, com cabelo comprido encaracolado e óculos, em frente a uma parede clara.">
+            </figure>
+            <div class="bloco d5 t5 aparece-abrir atraso-3">
+                <h2 class="etiqueta">Quem sou</h2>
+                <p class="frase-destaque">Design de comunicação com <span class="italico">conceito</span>, curiosidade e lado humano.</p>
+                <p class="texto-corrido">Sou o Juno, mas todos me conhecem por “mar” — o meu segundo nome e uma parte essencial de quem sou. No 3.º ano de Design de Comunicação em Portalegre, divido o meu foco entre a identidade visual, o design editorial e o web design. Fora do ecrã, alimento a minha criatividade através da leitura, da música, da arte, da cultura e dos animais. No trabalho, sou prático e organizado, mas procuro sempre descomplicar o processo e encontrar soluções visuais que realmente façam sentido para cada projeto.</p>
+            </div>
+            <ul class="bloco d3 t8 ficha-info aparece-abrir atraso-4">
+                <li><span class="etiqueta">Curso</span><strong>Design de Comunicação, 3.º ano</strong></li>
+                <li><span class="etiqueta">Instituição</span><strong>Universidade Politécnica Portalegre</strong></li>
+                <li><span class="etiqueta">Local</span><strong>Portalegre, Portugal</strong></li>
+            </ul>
+        </div>
+    </section>
+
+    <!-- skills -->
+    <section class="secao fundo-azul">
+        <div class="linha">
+            <div class="bloco d4 t8 aparece-scroll">
+                <h2 class="frase-destaque">Skills</h2>
+                <p class="texto-corrido">Do conceito à entrega: as ferramentas e os métodos que uso em identidade visual, design editorial e web design.</p>
+            </div>
+            <div class="bloco d8 t8 skills aparece-scroll">
+                <details>
+                    <summary><span>Design</span> <span class="icone-mais">+</span></summary>
+                    <ul>
+                        <li>Identidade visual</li>
+                        <li>Design editorial</li>
+                        <li>Cartaz</li>
+                        <li>Tipografia</li>
+                    </ul>
+                </details>
+                <details>
+                    <summary><span>Software</span> <span class="icone-mais">+</span></summary>
+                    <ul>
+                        <li>Illustrator</li>
+                        <li>Photoshop</li>
+                        <li>InDesign</li>
+                        <li>Figma</li>
+                    </ul>
+                </details>
+                <details>
+                    <summary><span>Digital e motion</span> <span class="icone-mais">+</span></summary>
+                    <ul>
+                        <li>Web design</li>
+                        <li>HTML e CSS</li>
+                        <li>Redes sociais</li>
+                        <li>Motion básico</li>
+                    </ul>
+                </details>
+                <details>
+                    <summary><span>Competências sociais</span> <span class="icone-mais">+</span></summary>
+                    <ul>
+                        <li>Trabalho em equipa</li>
+                        <li>Comunicação</li>
+                        <li>Organização</li>
+                    </ul>
+                </details>
+            </div>
+        </div>
+    </section>
+
+    <!-- contactos -->
+    <section class="secao fundo-verde" id="contactos">
+        <div class="linha">
+            <h2 class="bloco d12 titulo-secao aparece-scroll">Contactos</h2>
+        </div>
+        <div class="linha">
+            <div class="bloco d6 t8 aparece-scroll">
+                <h3 class="etiqueta">Briefing rápido</h3>
+                <ul class="briefing">
+                    <li><strong>Tipo de projeto</strong><span>Branding, editorial, digital…</span></li>
+                    <li><strong>Prazo</strong><span>Quando precisas?</span></li>
+                    <li><strong>Formato</strong><span>Print, web, redes sociais…</span></li>
+                    <li><strong>Referências</strong><span>Envia exemplos que gostes.</span></li>
+                </ul>
+            </div>
+            <div class="bloco d6 t8 aparece-scroll">
+                <ul class="links-contacto">
+                    <li><a href="mailto:marfrias@outlook.pt">marfrias@outlook.pt</a></li>
+                    <li><a href="https://www.instagram.com/marfrias_/" target="_blank" rel="noopener">Instagram ↗</a></li>
+                    <li><a href="https://www.behance.net/junofrias/appreciated" target="_blank" rel="noopener">Behance ↗</a></li>
+                    <li><a href="https://www.linkedin.com/in/juno-frias-1890822a8/" target="_blank" rel="noopener">LinkedIn ↗</a></li>
+                </ul>
+                <div class="botao"><a href="mailto:marfrias@outlook.pt">Enviar email <span class="seta">→</span></a></div>
+            </div>
+        </div>
+    </section>
+
+</main>
+
+    <!-- rodapé -->
+    <footer class="secao secao-curta fundo-preto">
+        <div class="linha">
+            <div class="bloco d4 t4 bloco-rodape">
+                <a href="mailto:marfrias@outlook.pt">marfrias@outlook.pt</a>
+                <span>© 2026 Juno Frias</span>
+            </div>
+            <div class="bloco d4 t4 bloco-rodape">
+                <ul class="menu">
+                    <li><a href="https://www.instagram.com/marfrias_/" target="_blank" rel="noopener">Instagram</a></li>
+                    <li><a href="https://www.behance.net/junofrias/appreciated" target="_blank" rel="noopener">Behance</a></li>
+                    <li><a href="https://www.linkedin.com/in/juno-frias-1890822a8/" target="_blank" rel="noopener">LinkedIn</a></li>
+                </ul>
+            </div>
+            <nav class="bloco d4 t8 bloco-rodape" aria-label="Menu do rodapé">
+                <ul class="menu">
+                    <li><a href="index.html">Home</a></li>
+                    <li><a href="work.html">Work</a></li>
+                    <li><a href="info.html" class="pagina-atual" aria-current="page">Info</a></li>
+                    <li><a href="info.html#contactos">Contactos</a></li>
+                </ul>
+            </nav>
+        </div>
+        <div class="linha">
+            <p class="bloco d12 nome-rodape" aria-hidden="true">
+                <span>JUNO</span>
+                <span class="italico">FRIAS.</span>
+            </p>
+        </div>
+    </footer>
+
+<script src="js/script.js"></script>
+</body>
+</html>
