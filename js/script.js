@@ -279,8 +279,26 @@
             if (primeiro) { mostrar(primeiro); }
         }
 
+        /* Passar o rato só troca o projeto quando a lista está ao lado da imagem (1024px ou mais)
+           e o rato se mexeu mesmo. No tablet vertical a lista fica por cima do texto: ao fazer
+           scroll os nomes passavam por baixo do ponteiro e o projeto mudava sozinho.
+           Aí (e sempre que se usa o dedo) só muda com um toque. */
+        var listaAoLado = window.matchMedia('(min-width: 1024px)');
+        var ratoX = null, ratoY = null;
+        function passarRato(b, e) {
+            /* null = página acabada de abrir com o rato já parado em cima da lista: não conta */
+            var mexeu = ratoX !== null && (e.clientX !== ratoX || e.clientY !== ratoY);
+            ratoX = e.clientX;
+            ratoY = e.clientY;
+            if (e.pointerType !== 'mouse' || !listaAoLado.matches || !mexeu) { return; }
+            if (!b.classList.contains('ativo')) { mostrar(b); }
+        }
+        document.addEventListener('pointermove', function (e) {
+            if (!e.target.closest('.botao-projeto')) { ratoX = e.clientX; ratoY = e.clientY; }
+        });
+
         botoes.forEach(function (b) {
-            b.addEventListener('mouseenter', function () { mostrar(b); });
+            b.addEventListener('pointermove', function (e) { passarRato(b, e); });
             b.addEventListener('focus', function () { mostrar(b); });
             b.addEventListener('click', function () { mostrar(b); });
         });
